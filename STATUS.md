@@ -1,20 +1,19 @@
 ---
 name: sulu-vorlage-status
-description: "Updates innerhalb von Sulu 3.0 eingespielt und lokal geprüft, Branch noch nicht gemergt; als Nächstes Sulu 3.1 mit SuluProductBundle"
+description: "Updates innerhalb von Sulu 3.0 eingespielt und lokal geprüft, als Nächstes docs/ überarbeiten, dann Sulu 3.1 mit SuluProductBundle"
 updated: 2026-11-30
 ---
 
 ## Aktueller Stand — 2026-11-30
 
 **Aktives Issue:** keins.
-**Stand:** Auf `feature/updates-sulu-3.0` sind Composer- und npm-Updates innerhalb
-der Constraints eingespielt (Sulu bleibt 3.0.11), noch nicht gemergt. Im DDEV
+**Stand:** Composer- und npm-Updates innerhalb der Constraints sind eingespielt
+(Sulu bleibt 3.0.11). Im DDEV
 bestanden: die Prüfungen des CI-Jobs `php`, beide Asset-Builds, HTTP-Checks,
 MCP ohne Anmeldung (401) und OAuth-Metadaten. Im Browser geöffnet: Startseite,
 Cookie-Dialog, Seiteneditor mit Vorschau, Formulare, Themes, Weiterleitungen.
-**Nächster Schritt:** CI-Lauf des Branches prüfen (der Job `sicherheit` lief
-lokal nicht), dann nach Freigabe mergen. Danach `docs/` überarbeiten und Etappe 2,
-siehe „Offene Themen“.
+**Nächster Schritt:** `docs/` überarbeiten, danach Etappe 2, siehe „Offene
+Themen“.
 **Noch nicht getestet:** Block hinzufügen und Texteditor, Speichern und
 Veröffentlichen, Formularversand, Karte, YouTube-Platzhalter, walkerOS-Events,
 neue Anmeldung mit 2FA, MCP mit OAuth.
@@ -129,18 +128,14 @@ Admin und Website prüfen (Blockkarten, Artikel-Köpfe, Bilder mit Credits).
 
 ## Offene Themen
 
-### Doku und Tag-Schema
+### Doku
 
 `docs/installation.md` und `docs/deployment.md` widersprechen sich: P2 nutzt
 `rsync --delete`, `deployment.md` überträgt bewusst ohne. **P2 so nicht
 ausführen.** In `deployment.md` fehlen Seiten-Initialisierung und Theme-Schritte.
-`Projekt.md`, `README.md`, `docs/vorlage-updates.md` und `release.yml` nutzen noch
-Tags mit `v`.
 
-**Warum:** Die globalen Git-Regeln verlangen `JJJJ-MM-X` ohne `v`; so ein Tag
-startet die GitHub-Release-Prüfung derzeit nicht.
-**Anwenden:** `docs/` auf eigenem Branch überarbeiten. Tag-Schema vor dem
-nächsten Tag umstellen.
+**Warum:** Wer der falschen Anleitung folgt, löscht Dateien auf dem Server.
+**Anwenden:** `docs/` auf eigenem Branch überarbeiten.
 
 ### Etappe 2: Sulu 3.1 mit SuluProductBundle
 
