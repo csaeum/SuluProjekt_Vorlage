@@ -1,12 +1,13 @@
 # release.yml - Sulu-Vorlage - START
-# Zweite Prüfstufe auf GitHub – läuft nur bei einem Release-Tag (v*), nicht bei
-# jedem Push (die normale CI läuft auf dem Forgejo-Runner, siehe .forgejo/).
+# Zweite Prüfstufe auf GitHub – läuft nur bei einem Release-Tag (vJJJJ-MM-X),
+# nicht bei jedem Push (die normale CI läuft auf dem Forgejo-Runner, siehe .forgejo/).
 # Externe Actions sind auf Commit-SHA festgenagelt, die Version steht dahinter.
 name: Release-Prüfung
 
 on:
   push:
-    tags: ['v*']
+    tags:
+      - 'v[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9]+'
 
 permissions:
   contents: read
