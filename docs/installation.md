@@ -26,13 +26,20 @@ Die Vorlage läuft mit neutralen Standardwerten. Für ein neues Projekt zuerst
 ein leeres Repo `SuluProjekt_<Name>` in Forgejo anlegen, dann:
 
 ```bash
-git clone https://git.web-seo-consulting.eu/Komplett-Projekte/SuluProjekt_Vorlage.git SuluProjekt_<Name>
+git clone http://forgejo-git.localdomain/Komplett-Projekte/SuluProjekt_Vorlage.git SuluProjekt_<Name>
 cd SuluProjekt_<Name>
 git remote rename origin vorlage
-git remote add origin https://git.web-seo-consulting.eu/Komplett-Projekte/SuluProjekt_<Name>.git
+git remote add origin ssh://git@forgejo-git.localdomain:2222/Komplett-Projekte/SuluProjekt_<Name>.git
 git config remote.vorlage.tagOpt --no-tags
 git tag -d $(git tag)
 ```
+
+**Von außerhalb des eigenen Netzes** ist das Forgejo nicht die richtige Adresse.
+Dann in der ersten Zeile
+`https://github.com/csaeum/SuluProjekt_Vorlage.git` verwenden (nur lesen) und
+die `origin`-Zeile erst ausführen, wenn das Projekt-Repo erreichbar ist. Die
+drei WSC-Bundles lädt `composer` aus den Repositories, die in der
+`composer.json` stehen. Diese Adressen müssen erreichbar sein.
 
 Die letzten beiden Zeilen verhindern, dass die Tags der Vorlage im Projekt
 landen. Sonst kollidieren sie mit den Tags des Projekts und würden mit
@@ -77,7 +84,7 @@ Danach committen und `main` nach `origin` pushen.
 ## 1. Lokal: Projekt holen und DDEV starten
 
 ```bash
-git clone https://git.web-seo-consulting.eu/Komplett-Projekte/SuluProjekt_<Name>.git
+git clone ssh://git@forgejo-git.localdomain:2222/Komplett-Projekte/SuluProjekt_<Name>.git
 cd SuluProjekt_<Name>
 ddev start
 ```

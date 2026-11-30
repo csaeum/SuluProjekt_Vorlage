@@ -1,6 +1,6 @@
 ---
 name: sulu-vorlage-status
-description: "Updates innerhalb von Sulu 3.0 eingespielt und lokal geprüft, als Nächstes Sulu 3.1 mit SuluProductBundle"
+description: "Repo auf neues Forgejo mit frischer Historie umgezogen; als Nächstes Test eines neuen Projekts und Neuverbinden bestehender Projekte"
 updated: 2026-11-30
 ---
 
@@ -12,7 +12,17 @@ updated: 2026-11-30
 bestanden: die Prüfungen des CI-Jobs `php`, beide Asset-Builds, HTTP-Checks,
 MCP ohne Anmeldung (401) und OAuth-Metadaten. Im Browser geöffnet: Startseite,
 Cookie-Dialog, Seiteneditor mit Vorschau, Formulare, Themes, Weiterleitungen.
-**Nächster Schritt:** Etappe 2, siehe „Offene Themen“.
+**Nächster Schritt (2026-12-01):** Ein Testprojekt aus der Vorlage anlegen
+(`docs/installation.md`, Abschnitt 0), danach die bestehenden Projekte neu
+verbinden (`docs/vorlage-updates.md`, „Nach dem Neustart der Historie neu
+verbinden“), eines nach dem anderen. Etappe 2 kommt danach, siehe „Offene
+Themen“.
+**Repo-Umzug (2026-11-30):** neues Forgejo, GitHub öffentlich als Mirror,
+Historie ab `f9b4efc`. Die Forgejo-CI war nach dem Umzug grün. Noch offen:
+Beim ersten Mirror-Push lief auf GitHub keine „Release-Prüfung“ (CodeQL also
+noch nicht gelaufen), und die Dependabot-Versionsläufe für npm schlugen fehl
+(Ursache ungeprüft). Die drei WSC-Bundles kommen weiter vom früheren Forgejo
+(`composer.json`); vor dessen Abschaltung müssen sie umgezogen sein.
 **Noch nicht getestet:** Block hinzufügen und Texteditor, Speichern und
 Veröffentlichen, Formularversand, Karte, YouTube-Platzhalter, walkerOS-Events,
 neue Anmeldung mit 2FA, MCP mit OAuth.

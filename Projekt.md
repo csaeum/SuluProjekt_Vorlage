@@ -15,8 +15,9 @@ Bundles, CI, Doku). Projekte holen sie per `git merge vorlage/main`, siehe
 **Tags:** Schema `vJJJJ-MM-X` (Jahr, Monat, laufende Nummer im Monat ab 1),
 z. B. `v2026-11-1`, `v2026-11-2`, `v2026-12-1`. Gilt für die Vorlage und für
 die Projekte. Nicht jeder Merge bekommt einen Tag, nur ein Stand, der
-festgehalten werden soll (z. B. ein Release oder ein Go-live). Die alten Tags
-`v0.1.0` und `v1.0.0` bleiben bestehen.
+festgehalten werden soll (z. B. ein Release oder ein Go-live). Die Historie
+wurde am 2026-11-30 neu begonnen. Frühere Tags (bis `v2026-11-6`) gibt es in
+diesem Repo nicht, ihre Nummern werden nicht neu vergeben.
 
 **Lizenz:** AGPL v3 (`LICENSE`, `"license": "AGPL-3.0-or-later"` in
 `composer.json` und `package.json`). Neue Quelldateien bekommen den
