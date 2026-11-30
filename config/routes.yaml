@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../vendor/symfony/routing/Loader/schema/routing.schema.json
+
+# This file is the entry point to configure the routes of your app.
+# Methods with the #[Route] attribute are automatically imported.
+# See also https://symfony.com/doc/current/routing.html
+
+# To list all registered routes, run the following command:
+#   bin/console debug:router
+
+# Only load the project's own controllers: "routing.controllers" would also load
+# bundle controllers (e.g. SuluMcpBundle) without their /admin prefix
+controllers:
+    resource: ../src/Controller/
+    type: attribute
+
+itech_world_sulu_tailwind_theme:
+    resource: '@ItechWorldSuluTailwindThemeBundle/src/Controller/'
+    type: attribute
+
+# If you have a simple login on your website activate the following routes
+# See also: https://docs.sulu.io/en/2.6/cookbook/user-context-caching.html
+#
+#login:
+#    path: /login
+#    controller:   Symfony\Bundle\FrameworkBundle\Controller\TemplateController
+#    defaults:
+#        # the following template need to be created:
+#        # see https://github.com/sulu/sulu/blob/2.x/templates/static/login.html.twig as example
+#        template: static/login.html.twig
+#
+#logout:
+#    path: /logout

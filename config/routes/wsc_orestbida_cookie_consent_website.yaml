@@ -1,0 +1,3 @@
+wsc_orestbida_cookie_consent_website:
+    resource: "@WSCSuluOrestbidaCookieConsentBundle/Resources/config/routing_website.yaml"
+    type: portal

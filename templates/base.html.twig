@@ -1,0 +1,242 @@
+{# Loaded once at the top (not inside a block) so meta, seo_structured_data and footer blocks can all use it - {% set %} inside a block is not visible to sibling blocks #}
+{% set company_settings = sulu_snippet_load_by_area('wsc_company') %}
+<!DOCTYPE html>
+<html lang="{{ app.request.locale|split('_')[0] }}">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    {% block meta %}
+        {{ include('@SuluWebsite/Extension/seo.html.twig', {
+            seo: extension.seo|default([]),
+            content: content|default([]),
+            localizations: localizations|default([]),
+            shadowBaseLocale: shadowBaseLocale|default(),
+        }) }}
+
+        {# Company master data (Sulu snippet, area "wsc_company") - Open Graph/Twitter/geo meta #}
+        {% if company_settings is not null %}
+            {% set company = company_settings.content %}
+            {% if company.company_name|default('') is not empty %}
+                <meta property="og:site_name" content="{{ company.company_name }}">
+                <meta name="author" content="{{ company.company_name }}">
+            {% endif %}
+            {% if company.image|default(null) %}
+                <meta property="og:image" content="{{ company.image.url }}">
+            {% elseif company.logo|default(null) %}
+                <meta property="og:image" content="{{ company.logo.url }}">
+            {% endif %}
+            {% if company.geo_latitude|default('') is not empty and company.geo_longitude|default('') is not empty %}
+                <meta name="geo.position" content="{{ company.geo_latitude }};{{ company.geo_longitude }}">
+            {% endif %}
+            {% if company.city|default('') is not empty %}
+                <meta name="geo.placename" content="{{ company.city }}">
+            {% endif %}
+        {% endif %}
+    {% endblock %}
+
+    {# Google Fonts (Tailwind theme typography) #}
+    {{ iw_sulu_tailwind_theme_fonts_link()|raw }}
+
+    {% block style %}
+        {% set theme_css_path = iw_sulu_tailwind_theme_css_path() %}
+        {% if theme_css_path is not empty %}
+            <link rel="stylesheet" href="{{ theme_css_path }}">
+        {% endif %}
+        {{ encore_entry_link_tags('app') }}
+    {% endblock %}
+
+    {# SEO: Open Graph + Twitter Cards #}
+    {{ include('@ItechWorldSuluTailwindTheme/seo/_opengraph.html.twig', [], true, true) }}
+    {{ include('@ItechWorldSuluTailwindTheme/seo/_twitter_card.html.twig', [], true, true) }}
+
+    {# SEO: JSON-LD structured data - filled automatically by article templates #}
+    {% block seo_structured_data %}
+        {# Company master data (Sulu snippet, area "wsc_company") - Schema.org JSON-LD #}
+        {% if company_settings is not null %}
+            {% set company = company_settings.content %}
+            {# Built as a Twig hash and encoded once, so every value is valid, correctly escaped JSON #}
+            {% set company_jsonld = {
+                '@context': 'https://schema.org',
+                '@type': company.business_type|default('LocalBusiness'),
+                name: company.company_name|default(''),
+            } %}
+            {% if company.company_name_short|default('') is not empty %}{% set company_jsonld = company_jsonld|merge({alternateName: company.company_name_short}) %}{% endif %}
+            {% if company.description|default('') is not empty %}{% set company_jsonld = company_jsonld|merge({description: company.description}) %}{% endif %}
+            {% if company.slogan|default('') is not empty %}{% set company_jsonld = company_jsonld|merge({slogan: company.slogan}) %}{% endif %}
+            {% if company.founding_year|default('') is not empty %}{% set company_jsonld = company_jsonld|merge({foundingDate: company.founding_year}) %}{% endif %}
+            {% if company.logo|default(null) %}{% set company_jsonld = company_jsonld|merge({logo: app.request.schemeAndHttpHost ~ company.logo.url}) %}{% endif %}
+            {% if company.image|default(null) %}{% set company_jsonld = company_jsonld|merge({image: app.request.schemeAndHttpHost ~ company.image.url}) %}{% endif %}
+            {% if company.website|default('') is not empty %}{% set company_jsonld = company_jsonld|merge({url: company.website}) %}{% endif %}
+            {% if company.phone|default('') is not empty %}{% set company_jsonld = company_jsonld|merge({telephone: company.phone}) %}{% endif %}
+            {% if company.email|default('') is not empty %}{% set company_jsonld = company_jsonld|merge({email: company.email}) %}{% endif %}
+            {% if company.street|default('') is not empty %}
+                {% set company_jsonld = company_jsonld|merge({address: {
+                    '@type': 'PostalAddress',
+                    streetAddress: company.street,
+                    postalCode: company.postal_code|default(''),
+                    addressLocality: company.city|default(''),
+                    addressCountry: company.country_code|default('DE'),
+                }}) %}
+            {% endif %}
+            {% if company.geo_latitude|default('') is not empty and company.geo_longitude|default('') is not empty %}
+                {# Schema.org accepts latitude/longitude as text; a decimal comma is normalised to a point #}
+                {% set company_jsonld = company_jsonld|merge({geo: {
+                    '@type': 'GeoCoordinates',
+                    latitude: company.geo_latitude|replace({',': '.'}),
+                    longitude: company.geo_longitude|replace({',': '.'}),
+                }}) %}
+            {% endif %}
+            {% if company.price_range|default('') is not empty %}{% set company_jsonld = company_jsonld|merge({priceRange: company.price_range}) %}{% endif %}
+
+            {# Built with a loop (not |filter) so the result stays a JSON array without gaps in its keys #}
+            {% set social_links = [] %}
+            {% for link in [company.social_facebook|default(''), company.social_instagram|default(''), company.social_youtube|default(''), company.social_tiktok|default('')] %}
+                {% if link is not empty %}{% set social_links = social_links|merge([link]) %}{% endif %}
+            {% endfor %}
+            {% if social_links is not empty %}{% set company_jsonld = company_jsonld|merge({sameAs: social_links}) %}{% endif %}
+
+            {% if company.opening_hours_enabled|default(false) %}
+                {% set days = {
+                    Monday: company.hours_monday|default(''),
+                    Tuesday: company.hours_tuesday|default(''),
+                    Wednesday: company.hours_wednesday|default(''),
+                    Thursday: company.hours_thursday|default(''),
+                    Friday: company.hours_friday|default(''),
+                    Saturday: company.hours_saturday|default(''),
+                    Sunday: company.hours_sunday|default(''),
+                } %}
+                {% set opening_hours = [] %}
+                {% for day_name, hours in days %}
+                    {# Expected format "08:00 - 17:00"; empty, "geschlossen"/"closed" or other formats are skipped #}
+                    {% set times = hours|split(' - ') %}
+                    {% if times|length == 2 %}
+                        {% set opening_hours = opening_hours|merge([{
+                            '@type': 'OpeningHoursSpecification',
+                            dayOfWeek: day_name,
+                            opens: times[0]|trim,
+                            closes: times[1]|trim,
+                        }]) %}
+                    {% endif %}
+                {% endfor %}
+                {% if opening_hours is not empty %}{% set company_jsonld = company_jsonld|merge({openingHoursSpecification: opening_hours}) %}{% endif %}
+            {% endif %}
+
+            {# JSON_HEX_TAG escapes < and >, so no value can close the script tag #}
+            {# nosemgrep: generic.html-templates.security.var-in-script-tag.var-in-script-tag - JSON data block (not executed), json_encode with JSON_HEX_TAG #}
+            <script type="application/ld+json">{{ company_jsonld|json_encode(constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_HEX_TAG'))|raw }}</script>
+        {% endif %}
+    {% endblock %}
+</head>
+{# nosemgrep: generic.html-templates.security.unquoted-attribute-var.unquoted-attribute-var - wsc_elb_globals() returns a finished, escaped data-elbglobals="…" attribute (or nothing), not a raw value #}
+<body class="relative text-[var(--color-text)]" {{ wsc_elb_globals({template: template|default(null), page: uuid|default(null)}) }}>
+    {# Site-wide background image (Sulu snippet, area "site_settings") - shows behind every page, fixed while scrolling #}
+    {# site_logo/site_background_image are set outside the block: {% set %} inside a Twig block is not visible to sibling blocks (e.g. homepage's content block reads site_logo) #}
+    {% set site_settings = sulu_snippet_load_by_area('site_settings') %}
+    {% set site_background_images = (site_settings is not null and site_settings.content.background_images is defined) ? site_settings.content.background_images : [] %}
+    {% set site_logo = (site_settings is not null and site_settings.content.logo is defined) ? site_settings.content.logo : null %}
+
+    {# Overridable per page via {% block background %} in a page template #}
+    {% block background %}
+        <div class="fixed inset-0 -z-10">
+            {% if site_background_images|length > 0 %}
+                {% set site_background_image = site_background_images[random(0, site_background_images|length - 1)] %}
+                <div class="absolute inset-0"
+                     style="background-image: url('{{ site_background_image.url }}');
+                            background-size: {{ site_settings.content.background_size|default('cover') }};
+                            background-position: {{ site_settings.content.background_position|default('center center') }};
+                            background-attachment: {{ site_settings.content.background_attachment|default('scroll') }};
+                            background-repeat: {{ site_settings.content.background_repeat|default('no-repeat') }};"></div>
+                {# Darken only the background image, so text on it stays readable #}
+                <div class="absolute inset-0 bg-[var(--color-text)]/30"></div>
+            {% else %}
+                <div class="absolute inset-0 bg-[var(--color-background)]"></div>
+            {% endif %}
+        </div>
+    {% endblock %}
+
+    {# Top bar (Sulu snippet, area "wsc_topbar") - stays above the theme bundle's own header, which keeps rendering logo + menu untouched #}
+    {% set topbar_settings = sulu_snippet_load_by_area('wsc_topbar') %}
+    {% if topbar_settings is not null and topbar_settings.content.topbar_enabled|default(false) %}
+        {# Colors follow the footer colors of the theme (--iw-footer-*); until they are set, the inverted page colors #}
+        <div class="bg-[var(--iw-footer-bg,var(--color-text))] bg-[image:var(--iw-footer-bg-image,none)] text-[var(--iw-footer-text,var(--color-background))] text-sm relative z-50">
+            <div class="max-w-6xl mx-auto px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-4">
+                    {% if topbar_settings.content.topbar_phone|default('') is not empty %}
+                        <a href="tel:{{ topbar_settings.content.topbar_phone|tel_href }}" class="inline-flex items-center gap-1.5 text-[var(--iw-footer-link,inherit)] hover:text-[var(--iw-footer-link-hover,var(--iw-footer-link,inherit))] hover:opacity-75 transition">
+                            {{- include('@ItechWorldSuluTailwindTheme/blocks/common/_icon.html.twig', {icon: topbar_settings.content.topbar_phone_icon|default(null), class: 'size-4'}, with_context: false) -}}
+                            {{ topbar_settings.content.topbar_phone_text|default('') is not empty ? topbar_settings.content.topbar_phone_text : topbar_settings.content.topbar_phone }}
+                        </a>
+                    {% endif %}
+                    {% if topbar_settings.content.topbar_email|default('') is not empty %}
+                        <a href="mailto:{{ topbar_settings.content.topbar_email }}" class="inline-flex items-center gap-1.5 text-[var(--iw-footer-link,inherit)] hover:text-[var(--iw-footer-link-hover,var(--iw-footer-link,inherit))] hover:opacity-75 transition">
+                            {{- include('@ItechWorldSuluTailwindTheme/blocks/common/_icon.html.twig', {icon: topbar_settings.content.topbar_email_icon|default(null), class: 'size-4'}, with_context: false) -}}
+                            {{ topbar_settings.content.topbar_email }}
+                        </a>
+                    {% endif %}
+                </div>
+                {# Free-text field: only allow safe link schemes (no javascript: etc.) #}
+                {% set topbar_button_link = topbar_settings.content.topbar_button_link|default('') %}
+                {% if topbar_settings.content.topbar_button_text|default('') is not empty and topbar_button_link matches '{^(https?://|/|#|mailto:|tel:)}i' %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href - scheme checked in the if above #}
+                    <a href="{{ topbar_button_link }}"
+                       class="px-3 py-1 rounded bg-[var(--iw-footer-text,var(--color-background))] text-[var(--iw-footer-bg,var(--color-text))] font-medium hover:opacity-90 transition-opacity">
+                        {{ topbar_settings.content.topbar_button_text }}
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    {% endif %}
+
+    {# Kein eigener Header-Wrapper hier: die Menu-Partials des Theme-Bundles bringen ihr eigenes <header>-Element mit #}
+    {% block header %}
+        {% set menu_config = iw_sulu_tailwind_theme_menu_config() %}
+        {% if menu_config is not empty and menu_config.type is defined and menu_config.type %}
+            {{ include('@ItechWorldSuluTailwindTheme/menu/_' ~ menu_config.type ~ '.html.twig'
+                , {config: menu_config}) }}
+        {% endif %}
+        {# Solange unter Settings > Themes > Menu kein Menütyp gewählt ist, erscheint hier nichts #}
+    {% endblock %}
+
+    {#
+    <form action="{{ path('sulu_search.website_search') }}" method="GET">
+        <input name="q" type="text" placeholder="Search"/>
+        <input type="submit" value="Go"/>
+    </form>
+    #}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    {% block footer %}
+        {# Newsletter (Sulu snippet, area "wsc_footer"): raw HTML from Keila, shown above the theme footer #}
+        {% set footer_settings = sulu_snippet_load_by_area('wsc_footer') %}
+        {% if footer_settings is not null and footer_settings.content.footer_newsletter_enabled|default(false) and footer_settings.content.footer_newsletter_html|default('') is not empty %}
+            <section class="iw-footer iw-footer--newsletter" aria-label="Newsletter">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8 pt-14">
+                    <div class="iw-footer__col-title">Newsletter</div>
+                    {{ footer_settings.content.footer_newsletter_html|raw }}
+                    <hr class="iw-footer__divider mt-12">
+                </div>
+            </section>
+        {% endif %}
+
+        {# Theme footer (Settings > Themes > Footer); the "columns" type adds the contact column, see templates/bundles #}
+        {% set bundle_footer_config = iw_sulu_tailwind_theme_footer_config() %}
+        {% if bundle_footer_config.type is defined and bundle_footer_config.type is not empty %}
+            {{ include('@ItechWorldSuluTailwindTheme/footer/_' ~ bundle_footer_config.type ~ '.html.twig', {config: bundle_footer_config}) }}
+        {% endif %}
+    {% endblock %}
+
+    {% block javascripts %}{% endblock %}
+            {{ encore_entry_script_tags('app') }}
+
+    {# Cookie consent banner (wsc/sulu-orestbida-cookie-consent-bundle), configured per webspace in the admin (Webspaces > Cookie Consent) #}
+    {{ wsc_cookie_consent() }}
+
+    {# walkerOS loader (wsc/sulu-walkeros-bundle): must come right after the consent banner, loads walker.js only after consent #}
+    {{ wsc_elb_loader() }}
+</body>
+</html>

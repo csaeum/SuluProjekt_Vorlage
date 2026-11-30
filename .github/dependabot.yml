@@ -1,0 +1,47 @@
+# dependabot.yml - Sulu-Vorlage - START
+# Wöchentliche Prüfung auf neue Versionen (läuft nur auf dem GitHub-Mirror).
+# Umgesetzt werden Updates immer auf Forgejo – die Pull Requests hier sind nur Hinweise.
+version: 2
+
+updates:
+  # PHP-Pakete (composer.json + composer.lock)
+  - package-ecosystem: composer
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      php:
+        patterns: ['*']
+    commit-message:
+      prefix: chore(deps)
+
+  # Website-Assets: Encore, Tailwind, Theme-Bundle (package.json)
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      website:
+        patterns: ['*']
+    commit-message:
+      prefix: chore(deps)
+
+  # Sulu-Admin-Build (assets/admin/package.json)
+  - package-ecosystem: npm
+    directory: /assets/admin
+    schedule:
+      interval: weekly
+    groups:
+      admin:
+        patterns: ['*']
+    commit-message:
+      prefix: chore(deps)
+
+  # Festgenagelte Actions in .github/workflows/
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore(ci)
+# dependabot.yml - Sulu-Vorlage - END

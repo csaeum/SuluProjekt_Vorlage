@@ -1,0 +1,27 @@
+{
+    "devDependencies": {
+        "@babel/core": "^8.0.0",
+        "@babel/preset-env": "^8.0.0",
+        "@hotwired/stimulus": "^3.0.0",
+        "@itech-world/sulu-tailwind-theme-bundle": "file:vendor/itech-world/sulu-tailwind-theme-bundle/assets",
+        "@wsc/sulubundle-tailwindthemeextrablocks": "file:vendor/wsc/sulubundle-tailwindthemeextrablocks/assets",
+        "@symfony/stimulus-bridge": "^3.2.0 || ^4.0.0",
+        "@symfony/webpack-encore": "^7.0.0",
+        "@tailwindcss/postcss": "^4.3.2",
+        "babel-plugin-polyfill-corejs3": "^1.0.0",
+        "core-js": "^3.49.0",
+        "postcss": "^8.5.16",
+        "postcss-loader": "^8.2.1",
+        "tailwindcss": "^4.0.0",
+        "webpack": "^5.82",
+        "webpack-cli": "^7.0.0"
+    },
+    "license": "AGPL-3.0-or-later",
+    "private": true,
+    "scripts": {
+        "dev-server": "encore dev-server",
+        "dev": "encore dev",
+        "watch": "encore dev --watch",
+        "build": "encore production --progress"
+    }
+}

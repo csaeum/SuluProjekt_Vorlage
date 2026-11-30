@@ -1,0 +1,7 @@
+wsc_sulu_walkeros:
+    # Hosts that count as internal (no external-link event), e.g. the shop domain
+    internal_hosts: []
+    defaults:
+        # Tracking is off by default; switch it on per webspace in the admin (Webspace settings > WalkerOS)
+        enabled: false
+    default_rules: true

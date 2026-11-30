@@ -1,0 +1,13 @@
+sulu_form:
+#   csrf_protection: true # requires additional changes see: https://github.com/sulu/SuluFormBundle/blob/3.0/Resources/doc/csrf.md
+    mail:
+        from: "%env(SULU_ADMIN_EMAIL)%"
+        to: "%env(SULU_ADMIN_EMAIL)%"
+        sender: "%env(SULU_ADMIN_EMAIL)%"
+    media:
+        protected: true
+    # Spam protection without third-party service: hidden field (theme bundle renders it with !hidden),
+    # bots fill it in. no_email keeps the entry in the admin, so a false positive is not lost.
+    honeypot:
+        field: "Website"
+        strategy: no_email

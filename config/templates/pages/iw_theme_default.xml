@@ -1,0 +1,61 @@
+<?xml version="1.0" ?>
+<!--
+    Single page template of the project: title, URL and content blocks only.
+    Replaces the bundle template of the same key (no hero section), so existing
+    pages and the webspace default-templates keep working without data changes.
+    Title/URL and the block list are included from the bundle fragments, so new
+    block types arrive with bundle updates. The view renders the blocks only
+    (no hero, no automatic H1).
+-->
+<template xmlns="http://schemas.sulu.io/template/template"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xmlns:xi="http://www.w3.org/2001/XInclude"
+          xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
+
+    <key>iw_theme_default</key>
+    <view>pages/default</view>
+    <controller>Sulu\Content\UserInterface\Controller\Website\ContentController::indexAction</controller>
+    <cacheLifetime>604800</cacheLifetime>
+
+    <meta>
+        <title lang="de">Standardseite</title>
+        <title lang="en">Standard page</title>
+    </meta>
+
+    <properties>
+        <xi:include href="../../../vendor/itech-world/sulu-tailwind-theme-bundle/config/templates/fragments/page-header.xml"
+                    xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property)"/>
+
+        <!-- Block list = fragments/page-blocks.xml of the theme plus `columns` and
+             `locations` of wsc/sulubundle-tailwindthemeextrablocks (a list cannot be
+             extended through an XInclude). After a theme update, diff the list against
+             vendor/itech-world/sulu-tailwind-theme-bundle/config/templates/fragments/page-blocks.xml -->
+        <block name="blocks" default-type="text" minOccurs="0">
+            <meta>
+                <title>iw_sulu_tailwind_theme.content_blocks</title>
+            </meta>
+            <types>
+                <type ref="columns"/>
+                <type ref="locations"/>
+                <type ref="text"/>
+                <type ref="text_images"/>
+                <type ref="gallery"/>
+                <type ref="key_figures"/>
+                <type ref="timeline"/>
+                <type ref="cards"/>
+                <type ref="linked_pages"/>
+                <type ref="location"/>
+                <type ref="form"/>
+                <type ref="document"/>
+                <type ref="testimonial"/>
+                <type ref="accordion"/>
+                <type ref="iframe"/>
+                <type ref="code"/>
+                <type ref="separator"/>
+                <type ref="article_carousel"/>
+                <type ref="article_featured"/>
+                <type ref="article_list"/>
+            </types>
+        </block>
+    </properties>
+</template>

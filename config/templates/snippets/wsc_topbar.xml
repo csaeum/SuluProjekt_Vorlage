@@ -1,0 +1,98 @@
+<?xml version="1.0" ?>
+<!-- Snippet area: thin bar above the theme bundle's own header (logo/menu stay on the bundle) -->
+<template xmlns="http://schemas.sulu.io/template/template"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
+
+    <key>wsc_topbar</key>
+
+    <meta>
+        <title lang="en">Top Bar</title>
+        <title lang="de">Obere Leiste</title>
+    </meta>
+
+    <areas>
+        <area key="wsc_topbar">
+            <meta>
+                <title lang="en">Top Bar (above header)</title>
+                <title lang="de">Obere Leiste (über dem Header)</title>
+            </meta>
+        </area>
+    </areas>
+
+    <properties>
+        <property name="title" type="text_line" mandatory="true">
+            <meta>
+                <title lang="en">Title</title>
+                <title lang="de">Titel</title>
+            </meta>
+            <tag name="sulu.node.name"/>
+        </property>
+
+        <property name="topbar_enabled" type="checkbox" colspan="12">
+            <meta>
+                <title lang="de">Obere Leiste anzeigen</title>
+                <title lang="en">Show Top Bar</title>
+            </meta>
+            <params>
+                <param name="default_value" value="true"/>
+            </params>
+        </property>
+
+        <property name="topbar_phone" type="text_line" colspan="6">
+            <meta>
+                <title lang="de">Telefonnummer</title>
+                <title lang="en">Phone Number</title>
+                <info_text lang="de">
+                    <![CDATA[Darf lesbar geschrieben sein, z. B. +49 (0) 171 / 00 00 000. Für den Anruf-Link (tel:) wird daraus +491710000000.]]>
+                </info_text>
+            </meta>
+        </property>
+
+        <property name="topbar_phone_text" type="text_line" colspan="6">
+            <meta>
+                <title lang="de">Link-Text für Telefonnummer (optional)</title>
+                <title lang="en">Link Text for Phone Number (optional)</title>
+                <info_text lang="de">
+                    <![CDATA[Leer lassen, um stattdessen die Telefonnummer selbst als Text anzuzeigen.]]>
+                </info_text>
+            </meta>
+        </property>
+
+        <!-- Pictograms from the theme bundle (Heroicons or an image from the media library), no extra icon font -->
+        <property name="topbar_phone_icon" type="iw_theme_icon_picker" colspan="12">
+            <meta>
+                <title lang="de">Icon vor der Telefonnummer</title>
+                <title lang="en">Icon before the phone number</title>
+            </meta>
+        </property>
+
+        <property name="topbar_email" type="text_line" colspan="6">
+            <meta>
+                <title lang="de">E-Mail</title>
+                <title lang="en">Email</title>
+            </meta>
+        </property>
+
+        <property name="topbar_email_icon" type="iw_theme_icon_picker" colspan="12">
+            <meta>
+                <title lang="de">Icon vor der E-Mail</title>
+                <title lang="en">Icon before the email</title>
+            </meta>
+        </property>
+
+        <property name="topbar_button_text" type="text_line" colspan="6">
+            <meta>
+                <title lang="de">Button-Text</title>
+                <title lang="en">Button Text</title>
+            </meta>
+        </property>
+
+        <property name="topbar_button_link" type="text_line" colspan="6">
+            <meta>
+                <title lang="de">Button-Link</title>
+                <title lang="en">Button Link</title>
+            </meta>
+        </property>
+    </properties>
+</template>

@@ -1,0 +1,14 @@
+sulu_admin:
+    email: "%env(SULU_ADMIN_EMAIL)%"
+    forms:
+        directories:
+            - "%kernel.project_dir%/config/forms"
+    lists:
+        directories:
+            - "%kernel.project_dir%/config/lists"
+    templates:
+        page:
+            directories:
+                # Replaces the Tailwind bundle's page templates (standard page, article listing):
+                # the project offers only its own template in config/templates/pages
+                iw_sulu_tailwind_theme: "%kernel.project_dir%/config/templates/pages"

@@ -1,0 +1,40 @@
+{# Footer copyright line. Expects `config` (footerConfig) in scope.
+   The `{year}` placeholder is replaced with the current year; when no copyright
+   text is set, a sensible default is generated from the site name.
+
+   With "Manage cookies" on, a button follows it. It asks the cookie manager to
+   open through a cancelable `iw:consent-preferences` event, see
+   doc/consent.md. Nobody taking it means the manager is blocked (a content
+   blocker, typically): the visitor reads why, rather than pressing a button
+   that does nothing. Without a manager (`placeholder` mode) it forgets the
+   choices made on the placeholders. A site with `consent.mode: none` has no
+   choice to manage, and no button.
+
+   PROJECT OVERRIDE (copy of bundle commit b06d581): the text may contain links
+   written as [Text](https://…), turned into anchors by the `copyright_links`
+   filter (src/Twig/LinkFormatExtension.php). Everything else stays escaped.
+   After a bundle update, diff against
+   vendor/itech-world/sulu-tailwind-theme-bundle/templates/footer/_footer_copyright.html.twig
+
+   PROJECT OVERRIDE (cookie consent): "Manage cookies" opens the Orestbida
+   preferences of wsc/sulu-orestbida-cookie-consent-bundle instead of sending
+   `iw:consent-preferences`, because nothing handles that event yet. Switch back
+   to the bundle button once the adapter exists
+   (Sulu-Bundles/wsc_sulubundle_orestbidacookieconsent#65). #}
+
+{% set copyright_text = config.copyright|default('') %}
+{% if copyright_text is empty %}
+    {% set copyright_text = '© {year} ' ~ (config.siteName|default('')) %}
+{% endif %}
+{% set copyright_text = copyright_text|replace({'{year}': 'now'|date('Y')}) %}
+
+{% set consent_mode = config.displayConsentLink|default(false) ? iw_sulu_tailwind_theme_consent_mode() : 'none' %}
+
+<p class="iw-footer__copyright">
+    {{- copyright_text|copyright_links -}}
+    {%- if consent_mode != 'none' %}
+        <span class="iw-footer__consent">
+            {{- wsc_cookie_consent_link('iw_sulu_tailwind_theme.consent_manage'|trans({}, 'messages'), 'iw-footer__consent-link') -}}
+        </span>
+    {%- endif -%}
+</p>

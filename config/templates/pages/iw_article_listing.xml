@@ -1,0 +1,27 @@
+<?xml version="1.0" ?>
+<!--
+    Overview page for articles (blog posts, news, events): banner + article list.
+    The bundle's page template directory is replaced in sulu_admin.yaml, so this
+    file brings the bundle template back under the same key. Its fields are
+    included from the bundle file itself, so bundle updates arrive automatically.
+-->
+<template xmlns="http://schemas.sulu.io/template/template"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xmlns:xi="http://www.w3.org/2001/XInclude"
+          xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
+
+    <key>iw_article_listing</key>
+    <view>@ItechWorldSuluTailwindTheme/pages/article_listing</view>
+    <controller>ItechWorld\SuluTailwindThemeBundle\Controller\Website\ArticleListingController::indexAction</controller>
+    <cacheLifetime>3600</cacheLifetime>
+
+    <meta>
+        <title lang="de">Artikel-Übersicht (Blog, News, Events)</title>
+        <title lang="en">Article overview (blog, news, events)</title>
+    </meta>
+
+    <properties>
+        <xi:include href="../../../vendor/itech-world/sulu-tailwind-theme-bundle/config/templates/pages/iw_article_listing.xml"
+                    xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:template/sulu:properties/*)"/>
+    </properties>
+</template>

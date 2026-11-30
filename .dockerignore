@@ -1,0 +1,32 @@
+# VCS / IDE
+.git
+.gitignore
+.idea
+*.iml
+
+# Local dev environment (DDEV) - never needed inside the image
+.ddev
+
+# Generated/runtime, rebuilt during the image build or mounted at runtime
+vendor
+node_modules
+assets/admin/node_modules
+var
+public/build
+public/bundles
+public/uploads
+
+# Secrets - must never end up in an image layer
+.env.local
+.env.*.local
+.env.docker
+config/jwt/*.pem
+
+# Docker files themselves (docker/ is NOT excluded - the Dockerfile copies files from it)
+Dockerfile
+docker-compose*.yml
+
+# Misc
+*.log
+.phpunit.cache
+tests

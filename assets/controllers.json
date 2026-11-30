@@ -1,0 +1,85 @@
+{
+    "controllers": {
+        "@itech-world/sulu-tailwind-theme-bundle": {
+            "lightbox": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "menu": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "slider": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "hero_parallax": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "carousel3d": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "key_figures": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "location_overlay": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "location_map": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "combobox": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "fileinput": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "article_filters": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "back_to_top": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "share": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "reading_progress": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "toc": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "accordion": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "consent": {
+                "enabled": true,
+                "fetch": "eager"
+            },
+            "embed_resize": {
+                "enabled": true,
+                "fetch": "lazy"
+            }
+        },
+        "@wsc/sulubundle-tailwindthemeextrablocks": {
+            "locations_map": {
+                "enabled": true,
+                "fetch": "lazy"
+            }
+        }
+    },
+    "entrypoints": []
+}

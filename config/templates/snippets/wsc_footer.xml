@@ -1,0 +1,57 @@
+<?xml version="1.0" ?>
+<!--
+    Snippet area: newsletter band above the theme footer (raw HTML, e.g. from Keila).
+    Logo, columns, social links and copyright come from the theme footer settings,
+    contact data from the company snippet (wsc_company). Key and field names stay
+    "wsc_footer"/"footer_*" so existing snippets and area assignments keep working.
+-->
+<template xmlns="http://schemas.sulu.io/template/template"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
+
+    <key>wsc_footer</key>
+
+    <meta>
+        <title lang="en">Newsletter</title>
+        <title lang="de">Newsletter</title>
+    </meta>
+
+    <areas>
+        <area key="wsc_footer">
+            <meta>
+                <title lang="en">Newsletter (above the footer)</title>
+                <title lang="de">Newsletter (über der Fußzeile)</title>
+            </meta>
+        </area>
+    </areas>
+
+    <properties>
+        <property name="title" type="text_line" mandatory="true">
+            <meta>
+                <title lang="en">Title</title>
+                <title lang="de">Titel</title>
+            </meta>
+            <tag name="sulu.node.name"/>
+        </property>
+
+        <property name="footer_newsletter_enabled" type="checkbox" colspan="12">
+            <meta>
+                <title lang="de">Newsletter anzeigen</title>
+                <title lang="en">Show newsletter</title>
+            </meta>
+        </property>
+
+        <property name="footer_newsletter_html" type="text_area" colspan="12">
+            <meta>
+                <title lang="de">Newsletter-HTML-Code (z. B. von Keila)</title>
+                <title lang="en">Newsletter HTML code (e.g. from Keila)</title>
+                <info_text lang="de">
+                    <![CDATA[Wird ungefiltert auf jeder Seite ausgegeben. Nur Code aus vertrauenswürdiger Quelle einfügen. Ohne Code erscheint kein Newsletter-Bereich.]]>
+                </info_text>
+                <info_text lang="en">
+                    <![CDATA[Rendered unfiltered on every page. Only paste code from a trusted source. Without code no newsletter section is shown.]]>
+                </info_text>
+            </meta>
+        </property>
+    </properties>
+</template>

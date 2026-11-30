@@ -1,0 +1,32 @@
+{# Standard page: breadcrumbs + content blocks. No hero - the first block's heading becomes the page H1 #}
+{% extends 'base.html.twig' %}
+
+{# Breadcrumb structured data in the <head>, also when the trail is not displayed (same as the bundle's pages/default) #}
+{% block seo_structured_data %}
+    {{ parent() }}
+    {{ include('@ItechWorldSuluTailwindTheme/components/_breadcrumb_auto.html.twig', {
+        output: 'jsonld',
+        context: 'page',
+        pageUuid: resource.uuid|default(null),
+    }, with_context: false) }}
+{% endblock %}
+
+{% block content %}
+    {# Bar above the blocks; the component itself honours the theme setting breadcrumbs_enabled #}
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        {{ include('@ItechWorldSuluTailwindTheme/components/_breadcrumb_auto.html.twig', {
+            context: 'page',
+            pageUuid: resource.uuid|default(null),
+        }, with_context: false) }}
+    </div>
+
+    {# Block headings only offer h2-h4, so the first block is promoted to h1 (exactly one H1 per page) #}
+    {% set page_blocks = content.blocks|default([]) %}
+    {% if page_blocks is not empty %}
+        {% set page_blocks = [page_blocks|first|merge({titleTag: 'h1'})]|merge(page_blocks|slice(1)) %}
+    {% endif %}
+
+    {{ include('@ItechWorldSuluTailwindTheme/components/_blocks.html.twig', {
+        blocks: page_blocks,
+    }) }}
+{% endblock %}

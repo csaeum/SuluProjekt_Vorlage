@@ -1,0 +1,3 @@
+sulu_redirect_api:
+    resource: "@SuluRedirectBundle/Resources/config/routing_api.yaml"
+    prefix: /admin/api

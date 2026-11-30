@@ -1,0 +1,439 @@
+<?xml version="1.0" ?>
+<!-- Snippet area: company master data - feeds JSON-LD/meta tags, footer, Impressum, etc. -->
+<template xmlns="http://schemas.sulu.io/template/template"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
+
+    <key>wsc_company</key>
+
+    <meta>
+        <title lang="de">Firmendaten</title>
+        <title lang="en">Company Data</title>
+    </meta>
+
+    <areas>
+        <area key="wsc_company">
+            <meta>
+                <title lang="de">Firmendaten</title>
+                <title lang="en">Company Data</title>
+            </meta>
+        </area>
+    </areas>
+
+    <properties>
+        <property name="title" type="text_line" mandatory="true">
+            <meta>
+                <title lang="de">Interner Titel</title>
+                <title lang="en">Internal Title</title>
+            </meta>
+            <tag name="sulu.node.name"/>
+        </property>
+
+        <section name="basic">
+            <meta>
+                <title lang="de">Grunddaten</title>
+                <title lang="en">Basic Information</title>
+            </meta>
+            <properties>
+                <property name="company_name" type="text_line" mandatory="true" colspan="8">
+                    <meta>
+                        <title lang="de">Firmenname</title>
+                        <title lang="en">Company Name</title>
+                    </meta>
+                </property>
+
+                <property name="company_name_short" type="text_line" colspan="4">
+                    <meta>
+                        <title lang="de">Kurzname</title>
+                        <title lang="en">Short Name</title>
+                    </meta>
+                </property>
+
+                <property name="legal_form" type="single_select" colspan="4">
+                    <meta>
+                        <title lang="de">Rechtsform</title>
+                        <title lang="en">Legal Form</title>
+                    </meta>
+                    <params>
+                        <param name="default_value" value=""/>
+                        <param name="values" type="collection">
+                            <param name=""><meta><title lang="de">Keine Angabe</title></meta></param>
+                            <param name="einzelunternehmen"><meta><title lang="de">Einzelunternehmen</title></meta></param>
+                            <param name="gbr"><meta><title lang="de">GbR</title></meta></param>
+                            <param name="ohg"><meta><title lang="de">OHG</title></meta></param>
+                            <param name="kg"><meta><title lang="de">KG</title></meta></param>
+                            <param name="gmbh"><meta><title lang="de">GmbH</title></meta></param>
+                            <param name="ug"><meta><title lang="de">UG (haftungsbeschränkt)</title></meta></param>
+                            <param name="ag"><meta><title lang="de">AG</title></meta></param>
+                            <param name="gmbh_co_kg"><meta><title lang="de">GmbH &amp; Co. KG</title></meta></param>
+                            <param name="ev"><meta><title lang="de">e.V.</title></meta></param>
+                            <param name="eg"><meta><title lang="de">eG</title></meta></param>
+                        </param>
+                    </params>
+                </property>
+
+                <property name="business_type" type="single_select" colspan="4">
+                    <meta>
+                        <title lang="de">Unternehmenstyp (Schema.org)</title>
+                        <title lang="en">Business Type (Schema.org)</title>
+                    </meta>
+                    <params>
+                        <param name="default_value" value="LocalBusiness"/>
+                        <param name="values" type="collection">
+                            <param name="LocalBusiness"><meta><title lang="de">Lokales Unternehmen</title></meta></param>
+                            <param name="Organization"><meta><title lang="de">Organisation</title></meta></param>
+                            <param name="Store"><meta><title lang="de">Geschäft</title></meta></param>
+                            <param name="FoodEstablishment"><meta><title lang="de">Lebensmittelbetrieb</title></meta></param>
+                            <param name="ProfessionalService"><meta><title lang="de">Dienstleister</title></meta></param>
+                            <param name="HomeAndConstructionBusiness"><meta><title lang="de">Handwerk/Bau</title></meta></param>
+                        </param>
+                    </params>
+                </property>
+
+                <property name="founding_year" type="text_line" colspan="4">
+                    <meta>
+                        <title lang="de">Gründungsjahr</title>
+                        <title lang="en">Founding Year</title>
+                    </meta>
+                </property>
+
+                <property name="slogan" type="text_line" colspan="12">
+                    <meta>
+                        <title lang="de">Slogan / Tagline</title>
+                        <title lang="en">Slogan / Tagline</title>
+                    </meta>
+                </property>
+
+                <property name="description" type="text_area" colspan="12">
+                    <meta>
+                        <title lang="de">Kurzbeschreibung (für SEO/Meta)</title>
+                        <title lang="en">Short Description (for SEO/Meta)</title>
+                        <info_text lang="de">Max. 160 Zeichen für optimale SEO-Darstellung</info_text>
+                    </meta>
+                </property>
+
+                <property name="logo" type="single_media_selection" colspan="6">
+                    <meta>
+                        <title lang="de">Logo (Standard)</title>
+                        <title lang="en">Logo (Standard)</title>
+                    </meta>
+                    <params>
+                        <param name="types" value="image"/>
+                    </params>
+                </property>
+
+                <property name="image" type="single_media_selection" colspan="6">
+                    <meta>
+                        <title lang="de">Firmenbild (für Social Media / Rich Snippets)</title>
+                        <title lang="en">Company Image (for Social Media / Rich Snippets)</title>
+                        <info_text lang="de">Empfohlen: 1200x630px</info_text>
+                    </meta>
+                    <params>
+                        <param name="types" value="image"/>
+                    </params>
+                </property>
+            </properties>
+        </section>
+
+        <section name="address">
+            <meta>
+                <title lang="de">Adresse</title>
+                <title lang="en">Address</title>
+            </meta>
+            <properties>
+                <property name="street" type="text_line" colspan="8">
+                    <meta>
+                        <title lang="de">Straße + Hausnummer</title>
+                        <title lang="en">Street + Number</title>
+                    </meta>
+                </property>
+
+                <property name="street_additional" type="text_line" colspan="4">
+                    <meta>
+                        <title lang="de">Adresszusatz</title>
+                        <title lang="en">Address Addition</title>
+                    </meta>
+                </property>
+
+                <property name="postal_code" type="text_line" colspan="3">
+                    <meta>
+                        <title lang="de">PLZ</title>
+                        <title lang="en">Postal Code</title>
+                    </meta>
+                </property>
+
+                <property name="city" type="text_line" colspan="5">
+                    <meta>
+                        <title lang="de">Ort</title>
+                        <title lang="en">City</title>
+                    </meta>
+                </property>
+
+                <property name="region" type="text_line" colspan="4">
+                    <meta>
+                        <title lang="de">Bundesland/Region</title>
+                        <title lang="en">State/Region</title>
+                    </meta>
+                </property>
+
+                <property name="country" type="text_line" colspan="6">
+                    <meta>
+                        <title lang="de">Land</title>
+                        <title lang="en">Country</title>
+                    </meta>
+                    <params>
+                        <param name="default_value" value="Deutschland"/>
+                    </params>
+                </property>
+
+                <property name="country_code" type="text_line" colspan="6">
+                    <meta>
+                        <title lang="de">Ländercode (ISO 3166-1)</title>
+                        <title lang="en">Country Code (ISO 3166-1)</title>
+                    </meta>
+                    <params>
+                        <param name="default_value" value="DE"/>
+                    </params>
+                </property>
+
+                <property name="geo_latitude" type="text_line" colspan="6">
+                    <meta>
+                        <title lang="de">Breitengrad (Latitude)</title>
+                        <title lang="en">Latitude</title>
+                    </meta>
+                </property>
+
+                <property name="geo_longitude" type="text_line" colspan="6">
+                    <meta>
+                        <title lang="de">Längengrad (Longitude)</title>
+                        <title lang="en">Longitude</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+
+        <section name="contact">
+            <meta>
+                <title lang="de">Kontaktdaten</title>
+                <title lang="en">Contact Information</title>
+            </meta>
+            <properties>
+                <property name="phone" type="text_line" colspan="6">
+                    <meta>
+                        <title lang="de">Telefon (Hauptnummer)</title>
+                        <title lang="en">Phone (Main)</title>
+                    </meta>
+                </property>
+
+                <property name="phone_mobile" type="text_line" colspan="6">
+                    <meta>
+                        <title lang="de">Mobil</title>
+                        <title lang="en">Mobile</title>
+                    </meta>
+                </property>
+
+                <property name="fax" type="text_line" colspan="6">
+                    <meta>
+                        <title lang="de">Fax</title>
+                        <title lang="en">Fax</title>
+                    </meta>
+                </property>
+
+                <property name="whatsapp" type="text_line" colspan="6">
+                    <meta>
+                        <title lang="de">WhatsApp-Nummer</title>
+                        <title lang="en">WhatsApp Number</title>
+                        <info_text lang="de">Internationale Nummer ohne + (z.B. 4992648025)</info_text>
+                    </meta>
+                </property>
+
+                <property name="email" type="text_line" colspan="6">
+                    <meta>
+                        <title lang="de">E-Mail (Allgemein)</title>
+                        <title lang="en">Email (General)</title>
+                    </meta>
+                </property>
+
+                <property name="email_support" type="text_line" colspan="6">
+                    <meta>
+                        <title lang="de">E-Mail (Support)</title>
+                        <title lang="en">Email (Support)</title>
+                    </meta>
+                </property>
+
+                <property name="website" type="text_line" colspan="12">
+                    <meta>
+                        <title lang="de">Website URL</title>
+                        <title lang="en">Website URL</title>
+                        <info_text lang="de">Vollständige URL mit https://</info_text>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+
+        <section name="opening_hours">
+            <meta>
+                <title lang="de">Öffnungszeiten</title>
+                <title lang="en">Opening Hours</title>
+            </meta>
+            <properties>
+                <property name="opening_hours_enabled" type="checkbox" colspan="12">
+                    <meta>
+                        <title lang="de">Öffnungszeiten anzeigen</title>
+                        <title lang="en">Show Opening Hours</title>
+                    </meta>
+                    <params>
+                        <param name="default_value" value="true"/>
+                    </params>
+                </property>
+
+                <property name="hours_monday" type="text_line" colspan="4">
+                    <meta><title lang="de">Montag</title></meta>
+                </property>
+                <property name="hours_tuesday" type="text_line" colspan="4">
+                    <meta><title lang="de">Dienstag</title></meta>
+                </property>
+                <property name="hours_wednesday" type="text_line" colspan="4">
+                    <meta><title lang="de">Mittwoch</title></meta>
+                </property>
+                <property name="hours_thursday" type="text_line" colspan="4">
+                    <meta><title lang="de">Donnerstag</title></meta>
+                </property>
+                <property name="hours_friday" type="text_line" colspan="4">
+                    <meta><title lang="de">Freitag</title></meta>
+                </property>
+                <property name="hours_saturday" type="text_line" colspan="4">
+                    <meta><title lang="de">Samstag</title></meta>
+                    <params><param name="default_value" value="Geschlossen"/></params>
+                </property>
+                <property name="hours_sunday" type="text_line" colspan="4">
+                    <meta><title lang="de">Sonntag</title></meta>
+                    <params><param name="default_value" value="Geschlossen"/></params>
+                </property>
+
+                <property name="hours_note" type="text_line" colspan="12">
+                    <meta>
+                        <title lang="de">Hinweis zu Öffnungszeiten</title>
+                        <title lang="en">Opening Hours Note</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+
+        <section name="social_media">
+            <meta>
+                <title lang="de">Social Media</title>
+                <title lang="en">Social Media</title>
+            </meta>
+            <properties>
+                <property name="social_facebook" type="text_line" colspan="6">
+                    <meta><title lang="de">Facebook URL</title></meta>
+                </property>
+                <property name="social_instagram" type="text_line" colspan="6">
+                    <meta><title lang="de">Instagram URL</title></meta>
+                </property>
+                <property name="social_youtube" type="text_line" colspan="6">
+                    <meta><title lang="de">YouTube URL</title></meta>
+                </property>
+                <property name="social_tiktok" type="text_line" colspan="6">
+                    <meta><title lang="de">TikTok URL</title></meta>
+                </property>
+            </properties>
+        </section>
+
+        <section name="legal">
+            <meta>
+                <title lang="de">Rechtliche Daten (Impressum)</title>
+                <title lang="en">Legal Information</title>
+            </meta>
+            <properties>
+                <property name="ceo" type="text_line" colspan="6">
+                    <meta>
+                        <title lang="de">Geschäftsführer / Inhaber</title>
+                        <title lang="en">CEO / Owner</title>
+                    </meta>
+                </property>
+
+                <property name="register_court" type="text_line" colspan="6">
+                    <meta>
+                        <title lang="de">Registergericht</title>
+                        <title lang="en">Register Court</title>
+                    </meta>
+                </property>
+
+                <property name="register_number" type="text_line" colspan="6">
+                    <meta>
+                        <title lang="de">Handelsregisternummer</title>
+                        <title lang="en">Commercial Register Number</title>
+                    </meta>
+                </property>
+
+                <property name="vat_id" type="text_line" colspan="6">
+                    <meta>
+                        <title lang="de">USt-IdNr.</title>
+                        <title lang="en">VAT ID</title>
+                    </meta>
+                </property>
+
+                <property name="tax_number" type="text_line" colspan="6">
+                    <meta>
+                        <title lang="de">Steuernummer</title>
+                        <title lang="en">Tax Number</title>
+                    </meta>
+                </property>
+
+                <property name="supervisory_authority" type="text_line" colspan="6">
+                    <meta>
+                        <title lang="de">Aufsichtsbehörde (falls zutreffend)</title>
+                        <title lang="en">Supervisory Authority</title>
+                    </meta>
+                </property>
+
+                <property name="professional_chamber" type="text_line" colspan="6">
+                    <meta>
+                        <title lang="de">Kammer / Berufsverband</title>
+                        <title lang="en">Chamber / Professional Association</title>
+                    </meta>
+                </property>
+
+                <property name="responsible_content" type="text_line" colspan="12">
+                    <meta>
+                        <title lang="de">Verantwortlich für Inhalt (§ 18 Abs. 2 MStV)</title>
+                        <title lang="en">Responsible for Content</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+
+        <section name="seo">
+            <meta>
+                <title lang="de">Erweiterte SEO-Daten</title>
+                <title lang="en">Advanced SEO Data</title>
+            </meta>
+            <properties>
+                <property name="price_range" type="single_select" colspan="6">
+                    <meta>
+                        <title lang="de">Preisklasse (Schema.org)</title>
+                        <title lang="en">Price Range (Schema.org)</title>
+                    </meta>
+                    <params>
+                        <param name="default_value" value="$$"/>
+                        <param name="values" type="collection">
+                            <param name="$"><meta><title lang="de">$ (Günstig)</title></meta></param>
+                            <param name="$$"><meta><title lang="de">$$ (Mittel)</title></meta></param>
+                            <param name="$$$"><meta><title lang="de">$$$ (Gehoben)</title></meta></param>
+                        </param>
+                    </params>
+                </property>
+
+                <property name="payment_accepted" type="text_line" colspan="6">
+                    <meta>
+                        <title lang="de">Akzeptierte Zahlungsmethoden</title>
+                        <title lang="en">Payment Methods Accepted</title>
+                        <info_text lang="de">Kommagetrennt: z.B. "Bargeld, EC-Karte, PayPal"</info_text>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+    </properties>
+</template>

@@ -1,0 +1,8 @@
+itech_world_sulu_tailwind_theme:
+    # Article types of the theme bundle (each brings its own admin list and permissions)
+    article_templates:
+        enabled: true
+        types:
+            - blog_post
+            - news
+            - event
