@@ -1,33 +1,25 @@
 ---
 name: sulu-vorlage-status
-description: "Repo auf neues Forgejo mit frischer Historie umgezogen; als Nächstes Test eines neuen Projekts und Neuverbinden bestehender Projekte"
+description: "Updates innerhalb von Sulu 3.0 eingespielt und lokal geprüft, Branch noch nicht gemergt; als Nächstes Sulu 3.1 mit SuluProductBundle"
 updated: 2026-11-30
 ---
 
 ## Aktueller Stand — 2026-11-30
 
 **Aktives Issue:** keins.
-**Stand:** Composer- und npm-Updates innerhalb der Constraints sind eingespielt
-(Sulu bleibt 3.0.11). Im DDEV
+**Stand:** Auf `feature/updates-sulu-3.0` sind Composer- und npm-Updates innerhalb
+der Constraints eingespielt (Sulu bleibt 3.0.11), noch nicht gemergt. Im DDEV
 bestanden: die Prüfungen des CI-Jobs `php`, beide Asset-Builds, HTTP-Checks,
 MCP ohne Anmeldung (401) und OAuth-Metadaten. Im Browser geöffnet: Startseite,
 Cookie-Dialog, Seiteneditor mit Vorschau, Formulare, Themes, Weiterleitungen.
-**Nächster Schritt (2026-12-01):** Ein Testprojekt aus der Vorlage anlegen
-(`docs/installation.md`, Abschnitt 0), danach die bestehenden Projekte neu
-verbinden (`docs/vorlage-updates.md`, „Nach dem Neustart der Historie neu
-verbinden“), eines nach dem anderen. Etappe 2 kommt danach, siehe „Offene
-Themen“.
-**Repo-Umzug (2026-11-30):** neues Forgejo, GitHub öffentlich als Mirror,
-Historie ab `f9b4efc`. Die Forgejo-CI war nach dem Umzug grün. Noch offen:
-Beim ersten Mirror-Push lief auf GitHub keine „Release-Prüfung“ (CodeQL also
-noch nicht gelaufen), und die Dependabot-Versionsläufe für npm schlugen fehl
-(Ursache ungeprüft). Die drei WSC-Bundles kommen weiter vom früheren Forgejo
-(`composer.json`); vor dessen Abschaltung müssen sie umgezogen sein.
+**Nächster Schritt:** CI-Lauf des Branches prüfen (der Job `sicherheit` lief
+lokal nicht), dann nach Freigabe mergen. Danach `docs/` überarbeiten und Etappe 2,
+siehe „Offene Themen“.
 **Noch nicht getestet:** Block hinzufügen und Texteditor, Speichern und
 Veröffentlichen, Formularversand, Karte, YouTube-Platzhalter, walkerOS-Events,
 neue Anmeldung mit 2FA, MCP mit OAuth.
 **Blocker / Offene Fragen:** Die Rechte für die Webspace-Tabs „Cookie Consent“
-und „WalkerOS“ sind in der lokalen Rolle noch zu prüfen.
+und „WalkerOS“ prüft Christian in der lokalen Rolle selbst.
 Aus früheren Sitzungen offen: Video-Events von `walkeros-video.js` (Abspielen im
 YouTube-Frame), Erstbesuch auf einem sauberen Profil, doppeltes `session start`
 im Collector-Log, Matomo-Timeout beim ersten Push (5 s, der Besuch kam trotzdem
@@ -58,6 +50,10 @@ Admin und Website prüfen (Blockkarten, Artikel-Köpfe, Bilder mit Credits).
   Migrationen (Theme, Consent, walkerOS), Ursache unbekannt. Die Migrationen sind
   ausgeführt, Testseite und Cookie-Dienste fehlen. Sicherung davor:
   `ddev snapshot restore vor-updates-3-0-2026-11-30`.
+- Neuinstallation: `sulu:build` und `migrations:version --add --all` führen die
+  Datenmigration `Version20261109180000` des Consent-Bundles (fünf Kategorien)
+  nicht aus. Der Standard-Import wird dann übersprungen. `docs/installation.md`
+  beschreibt das noch nicht, der korrigierte Ablauf ist ungetestet.
 - Admin-Konsole meldet `UNCLOSED_TAG` aus den Zusatzblöcken
   (`wsc_sulubundle_tailwindthemeextrablocks#6`).
 - Das Tailwind-Bundle bringt ab `6b4078d` eine eigene Tabelle mit
@@ -133,15 +129,18 @@ Admin und Website prüfen (Blockkarten, Artikel-Köpfe, Bilder mit Credits).
 
 ## Offene Themen
 
-### Produktionsanleitung teilweise ungetestet
+### Doku und Tag-Schema
 
-Die Erstinstallation wurde nur mit `sulu:build dev` auf leerer DB geprüft, nicht
-mit `prod`, auf All-Inkl oder in Docker. Welche Schritte auf All-Inkl noch nie
-liefen, steht oben in `docs/deployment.md` („Teststand“).
+`docs/installation.md` und `docs/deployment.md` widersprechen sich: P2 nutzt
+`rsync --delete`, `deployment.md` überträgt bewusst ohne. **P2 so nicht
+ausführen.** In `deployment.md` fehlen Seiten-Initialisierung und Theme-Schritte.
+`Projekt.md`, `README.md`, `docs/vorlage-updates.md` und `release.yml` nutzen noch
+Tags mit `v`.
 
-**Warum:** Die Schritte kamen nach dem letzten getesteten Go-live dazu.
-**Anwenden:** Beim nächsten Deploy eines Projekts mitprüfen, dann den Teststand
-anpassen.
+**Warum:** Die globalen Git-Regeln verlangen `JJJJ-MM-X` ohne `v`; so ein Tag
+startet die GitHub-Release-Prüfung derzeit nicht.
+**Anwenden:** `docs/` auf eigenem Branch überarbeiten. Tag-Schema vor dem
+nächsten Tag umstellen.
 
 ### Etappe 2: Sulu 3.1 mit SuluProductBundle
 
@@ -160,7 +159,8 @@ Texteditor- und Toolbar-Erweiterungen des Tailwind-Bundles im Admin testen.
 
 ## Streng beachten (prüft kein Test)
 
-- Zwei Hosting-Ziele: **Shared Hosting** (z. B. All-Inkl, `docs/deployment.md`)
+- Zwei Hosting-Ziele: **Shared Hosting** (z. B. All-Inkl, `docs/installation.md`,
+  `docs/deployment.md`)
   oder **Docker** hinter Traefik (`docs/docker.md`). Pro Projekt in `Projekt.md`
   festhalten, welches gilt.
 - Kein Node auf dem Shared Hosting. Assets werden lokal, in CI oder im
@@ -212,22 +212,22 @@ Texteditor- und Toolbar-Erweiterungen des Tailwind-Bundles im Admin testen.
   eingebunden. MCP nutzt nur `/admin/mcp/…`. Bei einem Recipe-Update von
   `league/oauth2-server-bundle` darf `config/routes/league_oauth2_server.yaml`
   nicht wieder auftauchen.
-- **MCP-Zugriff durch Pipelines:**
+- **MCP-Zugriff durch Pipelines (BildWerk, Kaiguru):**
   - Jede Pipeline bekommt einen eigenen technischen Sulu-Benutzer mit
     eingeschränkter Rolle (nur der Webspace des Projekts und die nötigen
     Inhaltsarten, kein Löschen, keine Benutzerverwaltung), nie `admin`. Die
     MCP-Scopes sind grob (`mcp:tools` = alle eingeschalteten Tools), die
     Sulu-Rolle ist die eigentliche Grenze.
   - Tools nur deterministisch mit festen Parametern aufrufen, kein freier
-    KI-Agent mit MCP-Zugriff, vor allem nicht in Pipelines, die fremde Inhalte
-    verarbeiten (Prompt-Injection).
+    KI-Agent mit MCP-Zugriff. Kaiguru verarbeitet fremde, gecrawlte Inhalte
+    (Prompt-Injection).
   - Keine Rechte auf Snippets: `wsc_footer.footer_newsletter_html` wird
     ungefiltert (`|raw`) auf jeder Seite ausgegeben (bewusst, für den
     Keila-Code).
   - Nur Entwürfe anlegen. `dangerous_tools.publish` bleibt `false`, denn die
     Schalter gelten für alle MCP-Clients, auch für Claude Code und claude.ai.
   - Wird `dangerous_tools.media_upload` eingeschaltet, dann
-    `media_upload.allowed_hosts` auf den Host der Bild-Pipeline begrenzen.
+    `media_upload.allowed_hosts` auf den BildWerk-Host begrenzen.
   - Das Refresh-Token der Pipeline (gültig 1 Monat) nur als Secret ablegen,
     nie in Workflow-JSON oder Git. Im Notfall in `oauth2_refresh_token`
     `revoked=1` setzen.
