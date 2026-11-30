@@ -10,7 +10,7 @@ Neue Projekte starten mit [docs/installation.md](docs/installation.md), Abschnit
 
 ## Aktueller Stand
 
-**Letzter Tag:** `v2026-11-3` (Tag-Schema `vJJJJ-MM-X`: Jahr, Monat, laufende Nummer im Monat).
+**Releases:** siehe die Git-Tags (Schema `vJJJJ-MM-X`: Jahr, Monat, laufende Nummer im Monat).
 Stand der Pakete: 2026-11-30.
 
 ### Laufzeit
