@@ -18,6 +18,8 @@
 
 {%- block altcha_row -%}
     {% set row_attr = row_attr|merge({class: (block('sulu_form_row_class_name') ~ ' ' ~ row_attr.class|default(''))|trim}) %}
+    {# Reason for the exception below: block('attributes') quotes and escapes every attribute (Symfony form theme), same pattern as turnstile_row of the theme bundle #}
+    {# nosemgrep: generic.html-templates.security.unquoted-attribute-var.unquoted-attribute-var #}
     <div{% with {attr: row_attr} %}{{ block('attributes') }}{% endwith %}>
         {{- form_label(form) -}}
         {{- form_widget(form) -}}
