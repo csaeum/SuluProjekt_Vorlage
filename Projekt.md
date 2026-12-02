@@ -56,6 +56,7 @@ Ein einziger Webspace, `config/webspaces/website.xml`, mit den Umgebungen
 | `wsc/sulu-orestbida-cookie-consent-bundle` | `^2026.11` | Cookie-Banner und Consent-Verwaltung pro Webspace (Orestbida), Repo `Sulu-Bundles/wsc_sulubundle_orestbidacookieconsent` |
 | `wsc/sulu-walkeros-bundle` | `^2026.11` | walkerOS-Tagging (`data-elb`-Attribute, Loader für `walker.js` nach Einwilligung), Repo `Sulu-Bundles/wsc_sulubundle_walkeros` |
 | `wsc/sulubundle-tailwindthemeextrablocks` | `^2026.11` | Zusatzblöcke fürs Theme: `columns` (2 bis 4 Spalten) und `locations` (Karte mit mehreren Pins), Repo `Sulu-Bundles/wsc_sulubundle_tailwindthemeextrablocks` |
+| `wsc/sulu-form-altcha-bundle` | `^2026.12` | Captcha-Feldtyp „Altcha“ fürs Form-Bundle (selbst gehostet, ohne Cookies und Drittanfragen). Das Repo `csaeum/wsc_sulubundle_altcha-captcha` ist über den GitHub-Spiegel eingebunden, nicht über Forgejo. |
 | PHP | `8.4` | lokal und auf All-Inkl gleich halten |
 | MariaDB | `10.6` / `11.8` | All-Inkl läuft auf 10.6.23, DDEV nutzt dieselbe Hauptversion. Docker-Stacks laufen immer auf 11.8 (`docs/docker.md`). |
 | Node | `24` | nur lokal/CI für den Asset-Build, **nicht** auf dem Server |

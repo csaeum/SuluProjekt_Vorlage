@@ -92,6 +92,7 @@ DEFAULT_URI=https://<test-domain>
 SULU_MCP_SERVER_URL=https://<test-domain>
 OAUTH_PASSPHRASE=$(php84 -r 'echo bin2hex(random_bytes(32));')
 OAUTH_ENCRYPTION_KEY=$(php84 -r 'echo bin2hex(random_bytes(32));')
+ALTCHA_HMAC_KEY=$(php84 -r 'echo bin2hex(random_bytes(32));')
 CRON_TOKEN=$(php84 -r 'echo bin2hex(random_bytes(32));')
 EOF
 ```
@@ -106,6 +107,9 @@ EOF
   `%2F`, `@` als `%40`, `:` als `%3A`, `#` als `%23`. Sonst bricht jede Seite
   mit 500 ab, beim Mailer mit „The mailer DSN is invalid“. Am einfachsten
   Passwörter mit `_` als einzigem Sonderzeichen erzeugen (Abschnitt 1).
+- `ALTCHA_HMAC_KEY` signiert die Captcha-Aufgaben der Formulare. Ohne den Wert
+  liefert `/altcha/challenge` einen Fehler und kein Formular mit Altcha-Feld
+  lässt sich absenden. Pro Umgebung ein eigener Wert.
 - `CRON_TOKEN` schaltet die Cron-URL frei (Abschnitt 8). Ohne den Wert liefert
   sie 404.
 - `DEFAULT_URI` muss mit `https://` beginnen. Der Sitemap-Dump legt seine

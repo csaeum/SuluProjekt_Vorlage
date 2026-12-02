@@ -197,6 +197,17 @@ Nach Änderungen an den `file:`-Paketen im Admin (z. B. den Admin-JS-Paketen
 der WSC-Bundles) `rm -rf assets/admin/node_modules/<paket>` und neu
 installieren, npm legt `file:`-Abhängigkeiten als Kopie ab.
 
+**Nach jedem `composer update` von Sulu** gilt das auch für die Sulu-Pakete
+selbst: `rm -rf assets/admin/node_modules/sulu-*`, dann `npm install` und
+`npm run build` im Admin-Verzeichnis. `npm install` allein erkennt die neuen
+Dateien in `vendor/` nicht, der Admin bleibt auf dem alten Stand. Ein
+veralteter Admin zeigt sich so: Seiten mit Texteditor (z. B. „Neues
+Formular“) bleiben leer, die Konsole meldet
+`Cannot read properties of undefined (reading 'map')`. Prüfen mit
+`diff -rq vendor/sulu/sulu/src/Sulu/Bundle/AdminBundle/Resources/js assets/admin/node_modules/sulu-admin-bundle`
+(keine Ausgabe heißt aktuell). Danach den Cache leeren, sonst lädt die Seite
+weiter das alte Bundle.
+
 npm 11 meldet blockierte Install-Scripts für `core-js` und
 `@fortawesome/fontawesome-free`. Die nicht freigeben, sie zeigen nur Hinweistexte.
 
@@ -237,6 +248,17 @@ und „WalkerOS“. Danach den Admin neu laden. Die Bundle-Migrationen (Tabellen
 für Cookies, Consent- und walkerOS-Einstellungen) laufen mit
 `bin/adminconsole doctrine:migrations:migrate` mit, in der Entwicklung nur nach
 Bestätigung.
+
+**Captcha für Formulare (Altcha):** Das Bundle `wsc/sulu-form-altcha-bundle`
+bringt den Feldtyp „Altcha (spam protection)“ fürs Form-Bundle mit. Lokal gibt
+`.env.dev` einen Dev-Schlüssel (`ALTCHA_HMAC_KEY`), auf dem Server steht ein
+eigener Zufallswert in `.env.local` (`docs/deployment.md`) bzw. in
+`.env.docker` (`docs/docker.md`). Im Admin das Feld in jedem Formular für jede
+Sprache hinzufügen, sonst hat diese Sprache kein Captcha. Das Widget kommt über
+`templates/form/altcha_blocks.html.twig`, eingebunden in den Override
+`templates/bundles/ItechWorldSuluTailwindThemeBundle/forms/_sulu_form.html.twig`
+(Kopie der Bundle-Datei mit einer Änderung, nach Theme-Updates vergleichen).
+Der Feldwert wird weder gespeichert noch per Mail verschickt.
 
 Ohne Admin-Benutzer Rolle vor Benutzer anlegen:
 

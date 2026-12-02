@@ -1,21 +1,24 @@
 ---
 name: sulu-vorlage-status
-description: "Updates innerhalb von Sulu 3.0 eingespielt und lokal geprüft, als Nächstes docs/ überarbeiten, dann Sulu 3.1 mit SuluProductBundle"
-updated: 2026-11-30
+description: "Altcha-Captcha-Bundle eingebaut und lokal geprüft, als Nächstes Sulu 3.1 mit SuluProductBundle"
+updated: 2026-12-02
 ---
 
-## Aktueller Stand — 2026-11-30
+## Aktueller Stand — 2026-12-02
 
 **Aktives Issue:** keins.
+**Zuletzt:** `wsc/sulu-form-altcha-bundle` (`^2026.12`) eingebaut, Branch
+`feature/altcha-captcha`. Lokal im DDEV geprüft: Widget erscheint, Absenden ohne
+Captcha wird blockiert, mit Captcha kommt es an, der Altcha-Wert wird nicht
+gespeichert. Nicht geprüft: Replay-Schutz, Rate-Limit, Docker-Build.
 **Stand:** Composer- und npm-Updates innerhalb der Constraints sind eingespielt
 (Sulu bleibt 3.0.11). Im DDEV
 bestanden: die Prüfungen des CI-Jobs `php`, beide Asset-Builds, HTTP-Checks,
 MCP ohne Anmeldung (401) und OAuth-Metadaten. Im Browser geöffnet: Startseite,
 Cookie-Dialog, Seiteneditor mit Vorschau, Formulare, Themes, Weiterleitungen.
-**Nächster Schritt:** `docs/` überarbeiten, danach Etappe 2, siehe „Offene
-Themen“.
-**Noch nicht getestet:** Block hinzufügen und Texteditor, Speichern und
-Veröffentlichen, Formularversand, Karte, YouTube-Platzhalter, walkerOS-Events,
+**Nächster Schritt:** Etappe 2, siehe „Offene Themen“. Christian will damit erst
+Ende der Woche weitermachen (Woche ab 2026-11-30).
+**Noch nicht getestet:** Karte, YouTube-Platzhalter, walkerOS-Events,
 neue Anmeldung mit 2FA, MCP mit OAuth.
 **Blocker / Offene Fragen:** Die Rechte für die Webspace-Tabs „Cookie Consent“
 und „WalkerOS“ prüft Christian in der lokalen Rolle selbst.
@@ -45,14 +48,20 @@ die Tabelle `iw_sulu_tailwind_theme_media_origin`), dann
 Admin und Website prüfen (Blockkarten, Artikel-Köpfe, Bilder mit Credits).
 
 **Stolperfallen:**
+- Nach `composer update` von Sulu `rm -rf assets/admin/node_modules/sulu-*`,
+  `npm install`, `npm run build` und Cache leeren, sonst bleibt der Admin auf
+  alten Kopien (am 2026-12-02: Seiten mit Texteditor leer, `reading 'map'`).
+  Ablauf in `docs/installation.md`, Abschnitt 5.
+- Das Altcha-Bundle ist über `https://github.com/csaeum/wsc_sulubundle_altcha-captcha.git`
+  (GitHub-Spiegel) eingebunden. Die anderen WSC-Bundles hängen noch an Forgejo,
+  sie ziehen nach dem Umzug auf den GitHub-Spiegel um.
+- `ALTCHA_HMAC_KEY` ist in `.env` leer, `.env.dev` hat einen Dev-Platzhalter.
+  Im Docker-Betrieb ist er Pflicht (`docker-compose.yml`), bestehende Projekte
+  müssen ihn nach dem Merge in `.env.docker` eintragen.
 - Die lokale DDEV-DB hatte am 2026-11-30 nur die Startseite und 9 offene
   Migrationen (Theme, Consent, walkerOS), Ursache unbekannt. Die Migrationen sind
   ausgeführt, Testseite und Cookie-Dienste fehlen. Sicherung davor:
   `ddev snapshot restore vor-updates-3-0-2026-11-30`.
-- Neuinstallation: `sulu:build` und `migrations:version --add --all` führen die
-  Datenmigration `Version20261109180000` des Consent-Bundles (fünf Kategorien)
-  nicht aus. Der Standard-Import wird dann übersprungen. `docs/installation.md`
-  beschreibt das noch nicht, der korrigierte Ablauf ist ungetestet.
 - Admin-Konsole meldet `UNCLOSED_TAG` aus den Zusatzblöcken
   (`wsc_sulubundle_tailwindthemeextrablocks#6`).
 - Das Tailwind-Bundle bringt ab `6b4078d` eine eigene Tabelle mit
@@ -128,14 +137,15 @@ Admin und Website prüfen (Blockkarten, Artikel-Köpfe, Bilder mit Credits).
 
 ## Offene Themen
 
-### Doku
+### Produktionsanleitung teilweise ungetestet
 
-`docs/installation.md` und `docs/deployment.md` widersprechen sich: P2 nutzt
-`rsync --delete`, `deployment.md` überträgt bewusst ohne. **P2 so nicht
-ausführen.** In `deployment.md` fehlen Seiten-Initialisierung und Theme-Schritte.
+Die Erstinstallation wurde nur mit `sulu:build dev` auf leerer DB geprüft, nicht
+mit `prod`, auf All-Inkl oder in Docker. Welche Schritte auf All-Inkl noch nie
+liefen, steht oben in `docs/deployment.md` („Teststand“).
 
-**Warum:** Wer der falschen Anleitung folgt, löscht Dateien auf dem Server.
-**Anwenden:** `docs/` auf eigenem Branch überarbeiten.
+**Warum:** Die Schritte kamen nach dem letzten getesteten Go-live dazu.
+**Anwenden:** Beim nächsten Deploy eines Projekts mitprüfen, dann den Teststand
+anpassen.
 
 ### Etappe 2: Sulu 3.1 mit SuluProductBundle
 
@@ -154,8 +164,12 @@ Texteditor- und Toolbar-Erweiterungen des Tailwind-Bundles im Admin testen.
 
 ## Streng beachten (prüft kein Test)
 
-- Zwei Hosting-Ziele: **Shared Hosting** (z. B. All-Inkl, `docs/installation.md`,
-  `docs/deployment.md`)
+- `templates/bundles/ItechWorldSuluTailwindThemeBundle/forms/_sulu_form.html.twig`
+  ist eine Kopie der Bundle-Datei mit einer geänderten `form_theme`-Zeile
+  (zusätzliches Theme `form/altcha_blocks.html.twig`). `altcha_blocks.html.twig`
+  kopiert die Blöcke aus dem Altcha-Bundle. Nach Updates des Theme- oder des
+  Altcha-Bundles gegen die Originale in `vendor/` vergleichen.
+- Zwei Hosting-Ziele: **Shared Hosting** (z. B. All-Inkl, `docs/deployment.md`)
   oder **Docker** hinter Traefik (`docs/docker.md`). Pro Projekt in `Projekt.md`
   festhalten, welches gilt.
 - Kein Node auf dem Shared Hosting. Assets werden lokal, in CI oder im
