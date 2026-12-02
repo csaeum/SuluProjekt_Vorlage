@@ -14249,11 +14249,11 @@
         },
         {
             "name": "wsc/sulubundle-tailwindthemeextrablocks",
-            "version": "v2026-11-3",
+            "version": "v2026-12-1",
             "source": {
                 "type": "git",
                 "url": "https://git.web-seo-consulting.eu/Sulu-Bundles/wsc_sulubundle_tailwindthemeextrablocks.git",
-                "reference": "5604fbb62513a6dfcb2082f8513e77607243614e"
+                "reference": "d3a5828d9c7a6ea2407ca86df11fdb53e9e01bb2"
             },
             "require": {
                 "itech-world/sulu-tailwind-theme-bundle": "dev-feat/3.0.0",
@@ -14307,7 +14307,7 @@
                 "symfony",
                 "tailwind"
             ],
-            "time": "2026-11-25T09:46:10+00:00"
+            "time": "2026-12-02T15:43:09+00:00"
         }
     ],
     "packages-dev": [
