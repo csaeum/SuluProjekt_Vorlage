@@ -1,33 +1,29 @@
 ---
 name: sulu-vorlage-status
-description: "Altcha-Captcha-Bundle eingebaut und lokal geprüft, als Nächstes Sulu 3.1 mit SuluProductBundle"
+description: "Vorlage auf Sulu 3.0.11 mit Altcha, Consent-Adapter (delegated) und Extrablocks v2026-12-1, als Nächstes in die Projekte mergen"
 updated: 2026-12-02
 ---
 
 ## Aktueller Stand — 2026-12-02
 
 **Aktives Issue:** keins.
-**Zuletzt:** `wsc/sulu-form-altcha-bundle` (`^2026.12`) eingebaut, Branch
-`feature/altcha-captcha`. Lokal im DDEV geprüft: Widget erscheint, Absenden ohne
-Captcha wird blockiert, mit Captcha kommt es an, der Altcha-Wert wird nicht
-gespeichert. Nicht geprüft: Replay-Schutz, Rate-Limit, Docker-Build.
+**Zuletzt:** Altcha-Bundle (PR #28), Consent-Adapter (Theme `delegated` plus
+`integrations.tailwind_theme`) und Extrablocks `v2026-12-1` (behebt
+`UNCLOSED_TAG`, Issue #6). Im DDEV geprüft: Altcha-Formular, Banner, Platzhalter,
+Einstellungen, „Alle akzeptieren“/„Alle ablehnen“, Footer-Link, Übersetzungsfix,
+Erstbesuch mit walkerOS (ein `session start`, ein `page view`). Nicht geprüft:
+Altcha Replay-Schutz, Rate-Limit, Docker-Build, Kartendienste (OSM/Carto), Footer
+„Columns“ mit Kontaktspalte.
 **Stand:** Composer- und npm-Updates innerhalb der Constraints sind eingespielt
-(Sulu bleibt 3.0.11). Im DDEV
-bestanden: die Prüfungen des CI-Jobs `php`, beide Asset-Builds, HTTP-Checks,
-MCP ohne Anmeldung (401) und OAuth-Metadaten. Im Browser geöffnet: Startseite,
-Cookie-Dialog, Seiteneditor mit Vorschau, Formulare, Themes, Weiterleitungen.
-**Nächster Schritt:** Etappe 2, siehe „Offene Themen“. Christian will damit erst
-Ende der Woche weitermachen (Woche ab 2026-11-30).
-**Noch nicht getestet:** Karte, YouTube-Platzhalter, walkerOS-Events,
-neue Anmeldung mit 2FA, MCP mit OAuth.
+(Sulu bleibt 3.0.11). Im DDEV bestanden: die Prüfungen des CI-Jobs `php`, beide
+Asset-Builds, HTTP-Checks, MCP ohne Anmeldung (401) und OAuth-Metadaten.
+**Nächster Schritt:** Vorlage in die Projekte mergen (Ablauf unten).
 **Blocker / Offene Fragen:** Die Rechte für die Webspace-Tabs „Cookie Consent“
 und „WalkerOS“ prüft Christian in der lokalen Rolle selbst.
-Aus früheren Sitzungen offen: Video-Events von `walkeros-video.js` (Abspielen im
-YouTube-Frame), Erstbesuch auf einem sauberen Profil, doppeltes `session start`
-im Collector-Log, Matomo-Timeout beim ersten Push (5 s, der Besuch kam trotzdem
-an). Adapter für `iw:consent-request`/`iw:consent-preferences` fehlt noch
-(`wsc_sulubundle_orestbidacookieconsent#65`), bis dahin der Footer-Override.
-Die Vorlage in die Projekte mergen bleibt zurückgestellt.
+Offen: Video-Events von `walkeros-video.js` (Abspielen im YouTube-Frame), das
+doppelte `session start` im Collector-Log (Stack-Repo `analytics-walkeros#27`,
+im Erstbesuch nicht reproduzierbar), Matomo-Timeout beim ersten Push (5 s, der
+Besuch kam trotzdem an), Form-Bundle #441/#442 (Workaround siehe unten).
 **Nach dem Merge in die Projekte (einmalig, noch zurückgestellt):**
 `iw-sulu:theme:compile` (altes Theme-CSS lädt sonst weiter Google Fonts), bei
 Projekten mit Veranstaltungen `iw-sulu:theme:migrate-event-location --dry-run`,
@@ -62,8 +58,6 @@ Admin und Website prüfen (Blockkarten, Artikel-Köpfe, Bilder mit Credits).
   Migrationen (Theme, Consent, walkerOS), Ursache unbekannt. Die Migrationen sind
   ausgeführt, Testseite und Cookie-Dienste fehlen. Sicherung davor:
   `ddev snapshot restore vor-updates-3-0-2026-11-30`.
-- Admin-Konsole meldet `UNCLOSED_TAG` aus den Zusatzblöcken
-  (`wsc_sulubundle_tailwindthemeextrablocks#6`).
 - Das Tailwind-Bundle bringt ab `6b4078d` eine eigene Tabelle mit
   (`iw_sulu_tailwind_theme_media_origin`, Bildherkunft für Credits und KI-Label),
   aber keine Migration. Sie liegt als `migrations/Version20261122105728.php` in
@@ -90,14 +84,25 @@ Admin und Website prüfen (Blockkarten, Artikel-Köpfe, Bilder mit Credits).
   Kategorie „Analyse“. Den Dienst im Admin mit dem technischen Namen `walkeros`
   anlegen (Texte aus `vendor/wsc/sulu-orestbida-cookie-consent-bundle/src/Resources/data/default-cookies.json`)
   und dem Webspace zuordnen. Im DDEV wurde er per SQL aus dieser Datei nachgetragen.
-- „Alle akzeptieren“ im Banner schaltet die Platzhalter des Themes nicht frei
-  (Adapter fehlt, `wsc_sulubundle_orestbidacookieconsent#65`). Jeder Fremdinhalt
-  braucht weiter „Inhalt anzeigen“.
-- walkerOS lokal testen: Stack mit `lokal/lokal.sh up`, dabei die Herkunft der
-  Seite per Shell-Variable setzen, sonst verwirft der Flow die Events:
-  `MATOMO_ORIGIN=https://sulu-vorlage.ddev.site META_1_ORIGIN=… PINTEREST_1_ORIGIN=… lokal/lokal.sh up`
-  (die `env.lokal` des Stack-Repos steht auf `sulu-bundles.ddev.site`). Im Admin-Tab
-  „WalkerOS“ Tagging „On“ und `http://localhost:18081/walker.js` eintragen.
+- Consent-Adapter: Theme `consent.mode: delegated` und
+  `integrations.tailwind_theme: true` gehören zusammen (siehe `Projekt.md`). Im
+  DDEV getestet: Freigabe und Widerruf (Banner, Einstellungen, Footer-Link) wirken
+  sofort. Ein Block mit Dienst „Other third-party content“ (`embed`) bleibt immer
+  gesperrt, den Dienst im Block setzen und das Cookie dem Webspace zuordnen.
+- Der Footer erscheint nur mit einem Theme (Einstellungen → Themes), das dem
+  Webspace zugewiesen ist (Webspaces → Theme). Im Footer-Reiter den Typ einmal
+  bewusst wählen und speichern, die Anzeige „Columns“ allein speichert nichts.
+  „Cookies verwalten“ braucht „Manage cookies link“ und einen Copyright-Text.
+- walkerOS lokal testen (am 2026-12-02 ohne Collector und ohne Matomo): nur das
+  Image mit `walker.js` aus `web/` des Stack-Repos bauen und auf
+  `127.0.0.1:18081` starten, im Admin-Tab „WalkerOS“ Tagging „On“ und
+  `http://localhost:18081/walker.js` eintragen, im Browser `navigator.sendBeacon`
+  abfangen, dann sieht man die Events, ohne dass etwas versendet wird. Das Skript
+  `lokal/lokal.sh` aus früheren Sitzungen gibt es nicht mehr. Der Dienst
+  `walkeros` muss dem Webspace zugeordnet sein, sonst gibt es keine Kategorie
+  „Analyse“ und `walker.js` lädt nie. Die Banner-Konfiguration
+  (`/wsc/consent-config.json`) ist 60 Sekunden zwischengespeichert, nach einer
+  Änderung im Admin bis zu einer Minute warten.
 - `composer update` bricht am Ende mit „Could not authenticate against
   github.com“ ab (Flex-Rezepte). Pakete und Lock-Datei sind trotzdem in Ordnung,
   die Composer-Skripte liefen am 2026-11-30 aber nicht mehr. Nachholen mit
@@ -147,21 +152,6 @@ liefen, steht oben in `docs/deployment.md` („Teststand“).
 **Anwenden:** Beim nächsten Deploy eines Projekts mitprüfen, dann den Teststand
 anpassen.
 
-### Etappe 2: Sulu 3.1 mit SuluProductBundle
-
-`sulu/SuluProductBundle` (Branch `3.0`) verlangt `sulu/sulu ^3.1@dev`. Ein
-Dry-Run am 2026-11-30 ließ sich mit `sulu/sulu 3.1.x-dev` (`92ea08f`) und
-`sulu/product-bundle 3.0.x-dev` (`09ed6a0`) bei Symfony 7.4 auflösen. Laufzeit
-ungetestet.
-
-**Warum:** Das Bundle wird in einem Projekt gebraucht, bevor es offiziell
-freigegeben ist. Zuerst kamen die 3.0-Updates, damit Fehler zuordenbar bleiben.
-**Anwenden:** Neue Admin-Routen `sulu_content_api`, `sulu_route_admin` und
-`sulu_product_api`. Das Bundle bringt keine Migrationen und keine
-Produktübersicht für die Website mit, die README keine Installationsanleitung.
-Sulu 3.1 ändert das Schema und bringt das Recht „Review“ (`UPGRADE-3.x.md`).
-Texteditor- und Toolbar-Erweiterungen des Tailwind-Bundles im Admin testen.
-
 ## Streng beachten (prüft kein Test)
 
 - `templates/bundles/ItechWorldSuluTailwindThemeBundle/forms/_sulu_form.html.twig`
@@ -183,8 +173,12 @@ Texteditor- und Toolbar-Erweiterungen des Tailwind-Bundles im Admin testen.
 - Das Tailwind-Theme-Bundle läuft auf dem Dev-Branch `feat/3.0.0`. Vor dem
   Go-live auf ein getaggtes `^3.0` umstellen.
 - `templates/bundles/ItechWorldSuluTailwindThemeBundle/footer/_columns.html.twig`
-  und `…/footer/_footer_copyright.html.twig` sind Kopien aus Bundle-Commit
-  `b06d581` (bis `6b4078d` unverändert, geprüft 2026-11-21). Nach jedem Bundle-Update gegen die gleichnamigen Dateien unter
+  und `…/footer/_footer_copyright.html.twig` sind Kopien älterer Bundle-Stände.
+  Am 2026-12-02 gegen `6b4078d` verglichen: Unterschiede nur die Projektanpassungen
+  (Kontaktspalte, `copyright_links`, `nosemgrep`-Kommentar) und Variablennamen
+  (Projekt snake_case, Bundle camelCase). Die Consent-Teile in
+  `_footer_copyright` (`data-controller="consent"`, Modus, Hinweis) entsprechen dem
+  Bundle. Nach jedem Bundle-Update gegen die gleichnamigen Dateien unter
   `vendor/…/templates/footer/` vergleichen.
 - Icons kommen aus dem Theme-Bundle (Feldtyp `iw_theme_icon_picker`,
   Heroicons oder Bild aus der Medienbibliothek). Kein FontAwesome einbinden.
