@@ -56,6 +56,7 @@
         "symfony/runtime": "^7.4",
         "symfony/security-bundle": "^7.4",
         "symfony/twig-bundle": "^7.4",
+        "wsc/sulu-form-altcha-bundle": "^2026.12",
         "wsc/sulu-orestbida-cookie-consent-bundle": "^2026.11",
         "wsc/sulu-walkeros-bundle": "^2026.11",
         "wsc/sulubundle-tailwindthemeextrablocks": "^2026.11"
@@ -223,5 +224,9 @@
         "name": "wsc-orestbida-cookie-consent",
         "type": "vcs",
         "url": "https://git.web-seo-consulting.eu/Sulu-Bundles/wsc_sulubundle_orestbidacookieconsent.git"
+    },{
+        "name": "wsc-form-altcha",
+        "type": "vcs",
+        "url": "https://github.com/csaeum/wsc_sulubundle_altcha-captcha.git"
     }]
 }

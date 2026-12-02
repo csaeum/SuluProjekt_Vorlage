@@ -1,0 +1,3 @@
+wsc_sulu_form_altcha:
+    # Secret used to sign the challenges; prod sets its own random value in .env.local
+    hmac_key: '%env(ALTCHA_HMAC_KEY)%'

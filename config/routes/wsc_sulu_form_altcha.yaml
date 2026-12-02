@@ -1,0 +1,2 @@
+wsc_sulu_form_altcha:
+    resource: '@WSCSuluFormAltchaBundle/config/routes.php'
