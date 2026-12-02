@@ -67,12 +67,17 @@ Ein einziger Webspace, `config/webspaces/website.xml`, mit den Umgebungen
   `git.web-seo-consulting.eu`). Tags folgen dem Schema `vJJJJ-MM-X`, der
   Constraint `^2026.11` nimmt neuere Stände desselben Monats mit.
 - **Consent:** `{{ wsc_cookie_consent() }}` steht in `templates/base.html.twig`.
-  „Cookies verwalten“ im Footer öffnet direkt die Orestbida-Einstellungen
-  (Override `_footer_copyright.html.twig`), weil der Adapter für die Events
-  `iw:consent-request` und `iw:consent-preferences` noch fehlt
-  (`wsc_sulubundle_orestbidacookieconsent#65`). Das Theme steht im Modus
-  `placeholder`: YouTube, OSM und Karten laden erst nach Klick auf „Inhalt
-  anzeigen“. Die Freigabe gilt pro Dienst.
+  Das Theme steht im Modus `delegated` (`itech_world_sulu_tailwind_theme.yaml`),
+  das Consent-Bundle gibt die Platzhalter über seinen Adapter frei
+  (`integrations.tailwind_theme: true` in `wsc_sulu_orestbida_cookie_consent.yaml`,
+  beides gehört zusammen). YouTube, OSM und Karten laden erst nach der
+  Einwilligung im Banner oder in den Einstellungen („Einstellungen verwalten“
+  am Platzhalter). Freigabe und Widerruf wirken sofort ohne Neuladen. Der
+  Block-Dienst (z. B. YouTube) muss im Block gesetzt und das passende Cookie
+  (`youtube-video`, `vimeo-video`, `openstreetmap`, `carto`) dem Webspace
+  zugeordnet sein. Der generische Dienst „embed“ bleibt immer gesperrt.
+  „Cookies verwalten“ im Footer (Override `_footer_copyright.html.twig`)
+  öffnet über den Adapter die Orestbida-Einstellungen.
 - **walkerOS:** `{{ wsc_elb_globals(…) }}` im `<body>` und `{{ wsc_elb_loader() }}`
   direkt nach dem Consent-Banner (Reihenfolge ist Pflicht). Tagging ist
   standardmäßig **aus** (`config/packages/wsc_sulu_walkeros.yaml`) und wird pro

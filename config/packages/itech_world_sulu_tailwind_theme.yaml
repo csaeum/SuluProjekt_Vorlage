@@ -1,4 +1,8 @@
 itech_world_sulu_tailwind_theme:
+    # The cookie banner (wsc/sulu-orestbida-cookie-consent-bundle) releases embeds through its adapter,
+    # see wsc_sulu_orestbida_cookie_consent.yaml (both belong together)
+    consent:
+        mode: delegated
     # Article types of the theme bundle (each brings its own admin list and permissions)
     article_templates:
         enabled: true

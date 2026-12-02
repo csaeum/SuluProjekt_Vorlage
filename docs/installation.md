@@ -147,6 +147,11 @@ eigene Befehl. Danach im Admin unter „Webspaces → Cookie Consent“ die Cook
 Webspace zuordnen, sonst sind sie dort nicht ausgewählt. Die nötige Berechtigung
 steht in Abschnitt 6.
 
+Für die Platzhalter des Themes (Modus `delegated`, Adapter des Consent-Bundles)
+müssen die Cookies der genutzten Dienste zugeordnet sein: `youtube-video`,
+`vimeo-video`, `openstreetmap` und `carto`. Ein Block mit dem Dienst „Other
+third-party content“ (`embed`) bleibt gesperrt, im Block den Dienst wählen.
+
 Danach ein Theme anlegen, dem Webspace zuweisen und kompilieren:
 
 ```bash
