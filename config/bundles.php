@@ -61,4 +61,5 @@ return [
     WSC\SuluOrestbidaCookieConsentBundle\WSCSuluOrestbidaCookieConsentBundle::class => ['all' => true],
     WSC\SuluWalkerOSBundle\WSCSuluWalkerOSBundle::class => ['all' => true],
     Wsc\SuluBundleTailwindThemeExtraBlocks\WscSuluBundleTailwindThemeExtraBlocksBundle::class => ['all' => true],
+    WSC\SuluFormAltchaBundle\WSCSuluFormAltchaBundle::class => ['all' => true],
 ];

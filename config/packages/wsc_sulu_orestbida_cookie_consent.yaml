@@ -1,0 +1,5 @@
+wsc_sulu_orestbida_cookie_consent:
+    integrations:
+        # Adapter for window.iwConsent of the Tailwind theme, needs consent.mode "delegated"
+        # in itech_world_sulu_tailwind_theme.yaml (both belong together)
+        tailwind_theme: true

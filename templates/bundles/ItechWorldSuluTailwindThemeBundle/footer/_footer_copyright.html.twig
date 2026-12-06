@@ -14,13 +14,7 @@
    written as [Text](https://…), turned into anchors by the `copyright_links`
    filter (src/Twig/LinkFormatExtension.php). Everything else stays escaped.
    After a bundle update, diff against
-   vendor/itech-world/sulu-tailwind-theme-bundle/templates/footer/_footer_copyright.html.twig
-
-   PROJECT OVERRIDE (cookie consent): "Manage cookies" opens the Orestbida
-   preferences of wsc/sulu-orestbida-cookie-consent-bundle instead of sending
-   `iw:consent-preferences`, because nothing handles that event yet. Switch back
-   to the bundle button once the adapter exists
-   (Sulu-Bundles/wsc_sulubundle_orestbidacookieconsent#65). #}
+   vendor/itech-world/sulu-tailwind-theme-bundle/templates/footer/_footer_copyright.html.twig #}
 
 {% set copyright_text = config.copyright|default('') %}
 {% if copyright_text is empty %}
@@ -33,8 +27,15 @@
 <p class="iw-footer__copyright">
     {{- copyright_text|copyright_links -}}
     {%- if consent_mode != 'none' %}
-        <span class="iw-footer__consent">
-            {{- wsc_cookie_consent_link('iw_sulu_tailwind_theme.consent_manage'|trans({}, 'messages'), 'iw-footer__consent-link') -}}
+        <span class="iw-footer__consent"
+              data-controller="consent"
+              data-consent-mode-value="{{ consent_mode }}"
+              data-consent-unavailable-value="{{ 'iw_sulu_tailwind_theme.consent_manager_unavailable'|trans({}, 'messages') }}"
+              data-consent-cleared-value="{{ 'iw_sulu_tailwind_theme.consent_choices_cleared'|trans({}, 'messages') }}">
+            <button type="button" class="iw-footer__consent-link" data-action="consent#preferences">
+                {{- 'iw_sulu_tailwind_theme.consent_manage'|trans({}, 'messages') -}}
+            </button>
+            <span class="iw-footer__consent-notice" data-consent-target="notice" role="status"></span>
         </span>
     {%- endif -%}
 </p>

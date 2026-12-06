@@ -56,6 +56,7 @@ Ein einziger Webspace, `config/webspaces/website.xml`, mit den Umgebungen
 | `wsc/sulu-orestbida-cookie-consent-bundle` | `^2026.11` | Cookie-Banner und Consent-Verwaltung pro Webspace (Orestbida), Repo `Sulu-Bundles/wsc_sulubundle_orestbidacookieconsent` |
 | `wsc/sulu-walkeros-bundle` | `^2026.11` | walkerOS-Tagging (`data-elb`-Attribute, Loader für `walker.js` nach Einwilligung), Repo `Sulu-Bundles/wsc_sulubundle_walkeros` |
 | `wsc/sulubundle-tailwindthemeextrablocks` | `^2026.11` | Zusatzblöcke fürs Theme: `columns` (2 bis 4 Spalten) und `locations` (Karte mit mehreren Pins), Repo `Sulu-Bundles/wsc_sulubundle_tailwindthemeextrablocks` |
+| `wsc/sulu-form-altcha-bundle` | `^2026.12` | Captcha-Feldtyp „Altcha“ fürs Form-Bundle (selbst gehostet, ohne Cookies und Drittanfragen). Das Repo `csaeum/wsc_sulubundle_altcha-captcha` ist über den GitHub-Spiegel eingebunden, nicht über Forgejo. |
 | PHP | `8.4` | lokal und auf All-Inkl gleich halten |
 | MariaDB | `10.6` / `11.8` | All-Inkl läuft auf 10.6.23, DDEV nutzt dieselbe Hauptversion. Docker-Stacks laufen immer auf 11.8 (`docs/docker.md`). |
 | Node | `24` | nur lokal/CI für den Asset-Build, **nicht** auf dem Server |
@@ -66,12 +67,17 @@ Ein einziger Webspace, `config/webspaces/website.xml`, mit den Umgebungen
   `git.web-seo-consulting.eu`). Tags folgen dem Schema `vJJJJ-MM-X`, der
   Constraint `^2026.11` nimmt neuere Stände desselben Monats mit.
 - **Consent:** `{{ wsc_cookie_consent() }}` steht in `templates/base.html.twig`.
-  „Cookies verwalten“ im Footer öffnet direkt die Orestbida-Einstellungen
-  (Override `_footer_copyright.html.twig`), weil der Adapter für die Events
-  `iw:consent-request` und `iw:consent-preferences` noch fehlt
-  (`wsc_sulubundle_orestbidacookieconsent#65`). Das Theme steht im Modus
-  `placeholder`: YouTube, OSM und Karten laden erst nach Klick auf „Inhalt
-  anzeigen“. Die Freigabe gilt pro Dienst.
+  Das Theme steht im Modus `delegated` (`itech_world_sulu_tailwind_theme.yaml`),
+  das Consent-Bundle gibt die Platzhalter über seinen Adapter frei
+  (`integrations.tailwind_theme: true` in `wsc_sulu_orestbida_cookie_consent.yaml`,
+  beides gehört zusammen). YouTube, OSM und Karten laden erst nach der
+  Einwilligung im Banner oder in den Einstellungen („Einstellungen verwalten“
+  am Platzhalter). Freigabe und Widerruf wirken sofort ohne Neuladen. Der
+  Block-Dienst (z. B. YouTube) muss im Block gesetzt und das passende Cookie
+  (`youtube-video`, `vimeo-video`, `openstreetmap`, `carto`) dem Webspace
+  zugeordnet sein. Der generische Dienst „embed“ bleibt immer gesperrt.
+  „Cookies verwalten“ im Footer (Override `_footer_copyright.html.twig`)
+  öffnet über den Adapter die Orestbida-Einstellungen.
 - **walkerOS:** `{{ wsc_elb_globals(…) }}` im `<body>` und `{{ wsc_elb_loader() }}`
   direkt nach dem Consent-Banner (Reihenfolge ist Pflicht). Tagging ist
   standardmäßig **aus** (`config/packages/wsc_sulu_walkeros.yaml`) und wird pro

@@ -14,6 +14,7 @@ x-app-environment: &app-environment
     OAUTH_PASSPHRASE: ${OAUTH_PASSPHRASE:?OAUTH_PASSPHRASE is required}
     OAUTH_ENCRYPTION_KEY: ${OAUTH_ENCRYPTION_KEY:?OAUTH_ENCRYPTION_KEY is required}
     SULU_MCP_SERVER_URL: ${SULU_MCP_SERVER_URL}
+    ALTCHA_HMAC_KEY: ${ALTCHA_HMAC_KEY:?ALTCHA_HMAC_KEY is required}
     # Symfony reads these natively (no framework.yaml change needed)
     SYMFONY_TRUSTED_PROXIES: ${TRUSTED_PROXIES:-private_ranges}
     SYMFONY_TRUSTED_HEADERS: x-forwarded-for,x-forwarded-host,x-forwarded-proto,x-forwarded-port
