@@ -13911,11 +13911,11 @@
         },
         {
             "name": "wsc/sulu-orestbida-cookie-consent-bundle",
-            "version": "v2026-11-6",
+            "version": "v2026-12-1",
             "source": {
                 "type": "git",
                 "url": "https://git.web-seo-consulting.eu/Sulu-Bundles/wsc_sulubundle_orestbidacookieconsent.git",
-                "reference": "d429275b04745dd859fcd0e98e8d97ee532edd87"
+                "reference": "dbce5bb5b4a4f6dcc7e7479521b9ba56d2e2f5df"
             },
             "require": {
                 "php": ">=8.4",
@@ -13970,15 +13970,15 @@
                 "sulu",
                 "sulu-bundle"
             ],
-            "time": "2026-11-13T21:28:52+00:00"
+            "time": "2026-12-06T07:32:44+00:00"
         },
         {
             "name": "wsc/sulu-walkeros-bundle",
-            "version": "v2026-11-7",
+            "version": "v2026-12-1",
             "source": {
                 "type": "git",
                 "url": "https://git.web-seo-consulting.eu/Sulu-Bundles/wsc_sulubundle_walkeros.git",
-                "reference": "4285b38ecfd76b45e45a8c7292e13704b4270652"
+                "reference": "8956a6d91280668f430f1090e4cad7cbf5096b1a"
             },
             "require": {
                 "ext-dom": "*",
@@ -14034,7 +14034,7 @@
                 "tracking",
                 "walkeros"
             ],
-            "time": "2026-11-13T15:46:03+00:00"
+            "time": "2026-12-05T21:34:18+00:00"
         },
         {
             "name": "wsc/sulubundle-tailwindthemeextrablocks",
