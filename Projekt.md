@@ -63,9 +63,11 @@ Ein einziger Webspace, `config/webspaces/website.xml`, mit den Umgebungen
 
 ### Hinweise zu den WSC-Bundles
 
-- Alle drei liegen als VCS-Repositories in der `composer.json` (Forgejo,
-  `git.web-seo-consulting.eu`). Tags folgen dem Schema `vJJJJ-MM-X`, der
-  Constraint `^2026.11` nimmt neuere Stände desselben Monats mit.
+- Alle drei liegen als Git-Repositories (`"type": "git"`) auf GitHub in der
+  `composer.json`, nie auf dem internen Forgejo. Tags folgen dem Schema
+  `vJJJJ-MM-X`. Solange die Bundles keine Tags haben, steht der Constraint auf
+  `dev-main` (Branch `main`); mit Tags wieder auf eine feste Version stellen
+  (z. B. `^2026.12`).
 - **Consent:** `{{ wsc_cookie_consent() }}` steht in `templates/base.html.twig`.
   Das Theme steht im Modus `delegated` (`itech_world_sulu_tailwind_theme.yaml`),
   das Consent-Bundle gibt die Platzhalter über seinen Adapter frei
