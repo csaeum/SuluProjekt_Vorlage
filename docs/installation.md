@@ -26,7 +26,7 @@ Die Vorlage läuft mit neutralen Standardwerten. Für ein neues Projekt zuerst
 ein leeres Repo `SuluProjekt_<Name>` in Forgejo anlegen, dann:
 
 ```bash
-git clone http://forgejo-git.localdomain/Komplett-Projekte/SuluProjekt_Vorlage.git SuluProjekt_<Name>
+git clone https://github.com/csaeum/SuluProjekt_Vorlage.git SuluProjekt_<Name>
 cd SuluProjekt_<Name>
 git remote rename origin vorlage
 git remote add origin ssh://git@forgejo-git.localdomain:2222/Komplett-Projekte/SuluProjekt_<Name>.git

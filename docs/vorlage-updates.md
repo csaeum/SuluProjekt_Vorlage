@@ -16,11 +16,11 @@ Merge von `vorlage/main` in der Historie.
 
 | Von wo | URL |
 |---|---|
-| im eigenen Netz (Forgejo) | `http://forgejo-git.localdomain/Komplett-Projekte/SuluProjekt_Vorlage.git` |
-| von außerhalb (GitHub, nur lesen) | `https://github.com/csaeum/SuluProjekt_Vorlage.git` |
+| Projekte und Kunden (GitHub, nur lesen) | `https://github.com/csaeum/SuluProjekt_Vorlage.git` |
 
-Änderungen an der Vorlage gehen immer ins Forgejo. GitHub ist der Mirror und wird
-von dort überschrieben.
+Der Remote `vorlage` eines Projekts zeigt immer auf GitHub, nie auf das interne
+Forgejo. Änderungen an der Vorlage gehen ins Forgejo, GitHub ist der Mirror und
+wird von dort überschrieben.
 
 **Neue Historie seit 2026-11-30:** Die Vorlage beginnt mit dem Commit `f9b4efc`.
 Projekte, die vorher angeschlossen waren, müssen einmalig neu verbunden werden
@@ -61,7 +61,7 @@ gemeinsame Git-Historie hat (Prüfung: `git merge-base main vorlage/main` gibt
 einen Commit aus):
 
 ```bash
-git remote add vorlage http://forgejo-git.localdomain/Komplett-Projekte/SuluProjekt_Vorlage.git
+git remote add vorlage https://github.com/csaeum/SuluProjekt_Vorlage.git
 git config remote.vorlage.tagOpt --no-tags    # Tags der Vorlage nicht ins Projekt holen
 git fetch vorlage
 git switch -c feature/vorlage-anschluss
@@ -108,7 +108,7 @@ lösen (Projektwerte zugunsten des Projekts) und committen.
 
 ```bash
 # 2. Remote auf die neue Vorlage umstellen
-git remote set-url vorlage http://forgejo-git.localdomain/Komplett-Projekte/SuluProjekt_Vorlage.git
+git remote set-url vorlage https://github.com/csaeum/SuluProjekt_Vorlage.git
 git config remote.vorlage.tagOpt --no-tags
 git fetch vorlage
 
