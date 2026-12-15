@@ -40,8 +40,10 @@ when@prod: &prod
                 channels: ["!deprecation"]
                 buffer_size: 50 # How many messages should be saved? Prevent memory leaks
             nested:
-                type: stream
-                path: php://stderr
+                # Shared hosting (PHP-FPM): php://stderr is lost, so log to a rotating file
+                type: rotating_file
+                path: "%kernel.logs_dir%/%kernel.environment%.log"
+                max_files: 7
                 level: debug
                 formatter: monolog.formatter.json
             console:
