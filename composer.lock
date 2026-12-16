@@ -6187,16 +6187,16 @@
         },
         {
             "name": "scheb/2fa-bundle",
-            "version": "v8.9.1",
+            "version": "v8.10.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/scheb/2fa-bundle.git",
-                "reference": "2cd26c40ab08d5173986bcea91037ab742b9a71b"
+                "reference": "79700c65f1b6170de8016a7f746a879cc242457e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/scheb/2fa-bundle/zipball/2cd26c40ab08d5173986bcea91037ab742b9a71b",
-                "reference": "2cd26c40ab08d5173986bcea91037ab742b9a71b",
+                "url": "https://api.github.com/repos/scheb/2fa-bundle/zipball/79700c65f1b6170de8016a7f746a879cc242457e",
+                "reference": "79700c65f1b6170de8016a7f746a879cc242457e",
                 "shasum": ""
             },
             "require": {
@@ -6248,7 +6248,7 @@
                 "two-step"
             ],
             "support": {
-                "source": "https://github.com/scheb/2fa-bundle/tree/v8.9.1"
+                "source": "https://github.com/scheb/2fa-bundle/tree/v8.10.0"
             },
             "funding": [
                 {
@@ -6256,21 +6256,21 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-10T21:38:09+00:00",
-            "published-time": "2026-12-10T21:49:47+00:00"
+            "time": "2026-12-15T20:01:49+00:00",
+            "published-time": "2026-12-16T20:18:14+00:00"
         },
         {
             "name": "scheb/2fa-email",
-            "version": "v8.9.1",
+            "version": "v8.10.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/scheb/2fa-email.git",
-                "reference": "6ee15f1e65514cfcbdccb4811a12ff403df03534"
+                "reference": "b7f8c0434471a37b1cb564d896c5ac18a4235e92"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/scheb/2fa-email/zipball/6ee15f1e65514cfcbdccb4811a12ff403df03534",
-                "reference": "6ee15f1e65514cfcbdccb4811a12ff403df03534",
+                "url": "https://api.github.com/repos/scheb/2fa-email/zipball/b7f8c0434471a37b1cb564d896c5ac18a4235e92",
+                "reference": "b7f8c0434471a37b1cb564d896c5ac18a4235e92",
                 "shasum": ""
             },
             "require": {
@@ -6307,7 +6307,7 @@
                 "two-step"
             ],
             "support": {
-                "source": "https://github.com/scheb/2fa-email/tree/v8.9.1"
+                "source": "https://github.com/scheb/2fa-email/tree/v8.10.0"
             },
             "funding": [
                 {
@@ -6315,12 +6315,12 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-06T12:54:02+00:00",
-            "published-time": "2026-12-10T21:49:48+00:00"
+            "time": "2026-12-15T20:01:34+00:00",
+            "published-time": "2026-12-16T20:18:14+00:00"
         },
         {
             "name": "scheb/2fa-trusted-device",
-            "version": "v8.9.1",
+            "version": "v8.10.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/scheb/2fa-trusted-device.git",
@@ -6365,7 +6365,7 @@
                 "two-step"
             ],
             "support": {
-                "source": "https://github.com/scheb/2fa-trusted-device/tree/v8.9.1"
+                "source": "https://github.com/scheb/2fa-trusted-device/tree/v8.10.0"
             },
             "funding": [
                 {
@@ -6374,7 +6374,7 @@
                 }
             ],
             "time": "2026-12-06T12:54:02+00:00",
-            "published-time": "2026-12-10T21:49:47+00:00"
+            "published-time": "2026-12-16T20:16:10+00:00"
         },
         {
             "name": "stof/doctrine-extensions-bundle",
