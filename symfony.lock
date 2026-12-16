@@ -542,6 +542,9 @@
     "wsc/sulu-form-altcha-bundle": {
         "version": "v2026-12-2"
     },
+    "wsc/sulu-matomo-bundle": {
+        "version": "dev-main"
+    },
     "wsc/sulu-orestbida-cookie-consent-bundle": {
         "version": "v2026-11-2"
     },

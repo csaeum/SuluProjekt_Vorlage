@@ -57,6 +57,7 @@
         "symfony/security-bundle": "^7.4",
         "symfony/twig-bundle": "^7.4",
         "wsc/sulu-form-altcha-bundle": "^2026.12",
+        "wsc/sulu-matomo-bundle": "dev-main",
         "wsc/sulu-orestbida-cookie-consent-bundle": "dev-main",
         "wsc/sulu-walkeros-bundle": "dev-main",
         "wsc/sulubundle-tailwindthemeextrablocks": "dev-main"
@@ -228,5 +229,9 @@
         "name": "wsc-form-altcha",
         "type": "git",
         "url": "https://github.com/csaeum/wsc_sulubundle_altcha-captcha.git"
+    },{
+        "name": "wsc-matomo",
+        "type": "git",
+        "url": "https://github.com/csaeum/wsc_sulubundle_matomo.git"
     }]
 }

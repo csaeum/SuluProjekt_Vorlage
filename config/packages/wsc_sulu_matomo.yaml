@@ -1,0 +1,7 @@
+# Server-side tracking of AI chatbot visits in Matomo. Inactive until
+# WSC_MATOMO_AI_ENABLED=1 is set (.env.local) and a tracking_url is configured.
+wsc_sulu_matomo:
+    tracking_url: null
+    # default_site_id: 1
+    # webspaces:
+    #     website: { site_id: 1 }

@@ -62,4 +62,5 @@ return [
     WSC\SuluWalkerOSBundle\WSCSuluWalkerOSBundle::class => ['all' => true],
     Wsc\SuluBundleTailwindThemeExtraBlocks\WscSuluBundleTailwindThemeExtraBlocksBundle::class => ['all' => true],
     WSC\SuluFormAltchaBundle\WSCSuluFormAltchaBundle::class => ['all' => true],
+    WSC\SuluMatomoBundle\WSCSuluMatomoBundle::class => ['all' => true],
 ];

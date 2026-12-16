@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f48d0c1c68dfedc5499a160fc3c61952",
+    "content-hash": "10aeec2f3f0d9a647e8b42c8afee69f4",
     "packages": [
         {
             "name": "altcha-org/altcha",
@@ -14296,6 +14296,74 @@
             "time": "2026-12-02T08:26:15+00:00"
         },
         {
+            "name": "wsc/sulu-matomo-bundle",
+            "version": "dev-main",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/csaeum/wsc_sulubundle_matomo.git",
+                "reference": "a717fd657d73ddaaf2e491f3389064a44283d2de"
+            },
+            "require": {
+                "friendsofsymfony/http-cache": "^3.0",
+                "php": ">=8.4",
+                "psr/log": "^2.0 || ^3.0",
+                "sulu/sulu": "^3.0",
+                "symfony/http-client": "^7.0 || ^8.0"
+            },
+            "require-dev": {
+                "friendsofphp/php-cs-fixer": "^3.75",
+                "phpstan/phpstan": "^2.1",
+                "phpstan/phpstan-phpunit": "^2.0",
+                "phpunit/phpunit": "^12.0"
+            },
+            "default-branch": true,
+            "type": "symfony-bundle",
+            "autoload": {
+                "psr-4": {
+                    "WSC\\SuluMatomoBundle\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "WSC\\SuluMatomoBundle\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "cs-check": [
+                    "php-cs-fixer fix --dry-run --diff --config=.php-cs-fixer.dist.php"
+                ],
+                "cs-fix": [
+                    "php-cs-fixer fix --config=.php-cs-fixer.dist.php"
+                ],
+                "phpstan": [
+                    "phpstan analyse --configuration=phpstan.neon --memory-limit=1G"
+                ],
+                "test": [
+                    "phpunit"
+                ]
+            },
+            "license": [
+                "AGPL-3.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Christian Säum",
+                    "email": "Christian.Saeum@Web-SEO-Consulting.eu",
+                    "homepage": "https://web-seo-consulting.eu"
+                }
+            ],
+            "description": "Tracks visits of AI chatbots (ChatGPT-User, Claude-User, Perplexity-User, ...) server-side in Matomo via the HTTP Tracking API, including hits served from the Sulu HTTP cache",
+            "keywords": [
+                "ai",
+                "chatbot",
+                "matomo",
+                "sulu",
+                "sulu-bundle",
+                "tracking"
+            ],
+            "time": "2026-12-09T21:03:11+00:00"
+        },
+        {
             "name": "wsc/sulu-orestbida-cookie-consent-bundle",
             "version": "dev-main",
             "source": {
@@ -17470,6 +17538,7 @@
     "minimum-stability": "stable",
     "stability-flags": {
         "itech-world/sulu-tailwind-theme-bundle": 20,
+        "wsc/sulu-matomo-bundle": 20,
         "wsc/sulu-orestbida-cookie-consent-bundle": 20,
         "wsc/sulu-walkeros-bundle": 20,
         "wsc/sulubundle-tailwindthemeextrablocks": 20
