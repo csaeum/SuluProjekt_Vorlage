@@ -19,6 +19,7 @@ use Sulu\Component\HttpKernel\SuluKernel;
 use Symfony\Component\Config\Loader\LoaderInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\HttpKernel\HttpKernelInterface;
+use WSC\SuluMatomoBundle\HttpCache\AiBotCacheSubscriber;
 
 class Kernel extends SuluKernel implements HttpCacheProvider
 {
@@ -35,6 +36,8 @@ class Kernel extends SuluKernel implements HttpCacheProvider
     {
         if (!$this->httpCache instanceof HttpKernelInterface) {
             $this->httpCache = new SuluHttpCache($this);
+            // Matomo AI bot tracking also for cache hits (inactive unless WSC_MATOMO_AI_ENABLED=1)
+            $this->httpCache->addSubscriber(AiBotCacheSubscriber::fromEnvironment());
             // Activate the following for user based caching see also:
             // https://foshttpcachebundle.readthedocs.io/en/latest/features/user-context.html
             //
