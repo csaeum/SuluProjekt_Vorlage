@@ -1,23 +1,33 @@
 ---
 name: sulu-vorlage-status
-description: "Vorlage auf Sulu 3.0.11 mit Altcha, Consent-Adapter (delegated) und Extrablocks v2026-12-1, als Nächstes in die Projekte mergen"
-updated: 2026-12-02
+description: "Vorlage auf Sulu 3.0.12 und Symfony 7.4.27 mit Altcha, Matomo, Consent-Adapter und Extrablocks, Tag v2026-12-5, als Nächstes ins Projekt DeinEnergiekonzept mergen"
+updated: 2026-12-16
 ---
 
-## Aktueller Stand — 2026-12-02
+## Aktueller Stand — 2026-12-16
 
 **Aktives Issue:** keins.
-**Zuletzt:** Altcha-Bundle (PR #28), Consent-Adapter (Theme `delegated` plus
-`integrations.tailwind_theme`) und Extrablocks `v2026-12-1` (behebt
-`UNCLOSED_TAG`, Issue #6). Im DDEV geprüft: Altcha-Formular, Banner, Platzhalter,
-Einstellungen, „Alle akzeptieren“/„Alle ablehnen“, Footer-Link, Übersetzungsfix,
-Erstbesuch mit walkerOS (ein `session start`, ein `page view`). Nicht geprüft:
-Altcha Replay-Schutz, Rate-Limit, Docker-Build, Kartendienste (OSM/Carto), Footer
-„Columns“ mit Kontaktspalte.
-**Stand:** Composer- und npm-Updates innerhalb der Constraints sind eingespielt
-(Sulu bleibt 3.0.11). Im DDEV bestanden: die Prüfungen des CI-Jobs `php`, beide
-Asset-Builds, HTTP-Checks, MCP ohne Anmeldung (401) und OAuth-Metadaten.
-**Nächster Schritt:** Vorlage in die Projekte mergen (Ablauf unten).
+**Zuletzt (2026-12-16):** Sicherheits-Update (PR #7: Symfony 7.4.27, Sulu 3.0.12,
+Automation-Bundle 3.0.2, scheb 8.9.1) wegen neuer Advisories für
+`symfony/serializer` und `symfony/validator`, die die CI-Jobs `php` und
+`sicherheit` rot gemacht hatten. Matomo-Bundle `wsc/sulu-matomo-bundle` neu (PR #8,
+`dev-main`, standardmäßig inaktiv). Nicht getestet im Browser: Admin und Website
+nach dem Sulu-Update, Matomo mit echter `tracking_url`.
+**Stand davor (2026-12-02):** Altcha-Bundle, Consent-Adapter (Theme `delegated`
+plus `integrations.tailwind_theme`) und Extrablocks `v2026-12-1`. Im DDEV
+geprüft: Altcha-Formular, Banner, Platzhalter, Einstellungen, „Alle
+akzeptieren“/„Alle ablehnen“, Footer-Link, Erstbesuch mit walkerOS. Nicht
+geprüft: Altcha Replay-Schutz, Rate-Limit, Docker-Build, Kartendienste
+(OSM/Carto), Footer „Columns“ mit Kontaktspalte.
+**Bundles:** Alle WSC-Bundles kommen von GitHub (`github.com/csaeum`). walkeros,
+orestbida, extrablocks und matomo stehen auf `dev-main`, altcha auf `^2026.12`.
+Das Tailwind-Theme bleibt auf `dev-feat/3.0.0` bei `6b4078d`. Neuere Commits
+(zuletzt `c01c5e6`) sind bewusst nicht eingespielt, erst getrennt testen.
+**Nächster Schritt:** Vorlage (Tag `v2026-12-5`) ins Projekt
+`SuluProjekt-DeinEnergiekonzept` mergen und dort live testen (Ablauf unten und
+`docs/vorlage-updates.md`). Vorher auf GitHub Tags für walkeros, orestbida,
+extrablocks und matomo setzen und die Constraints umstellen, sonst hält nur die
+`composer.lock` den Stand.
 **Blocker / Offene Fragen:** Die Rechte für die Webspace-Tabs „Cookie Consent“
 und „WalkerOS“ prüft Christian in der lokalen Rolle selbst.
 Offen: Video-Events von `walkeros-video.js` (Abspielen im YouTube-Frame), das
@@ -48,9 +58,18 @@ Admin und Website prüfen (Blockkarten, Artikel-Köpfe, Bilder mit Credits).
   `npm install`, `npm run build` und Cache leeren, sonst bleibt der Admin auf
   alten Kopien (am 2026-12-02: Seiten mit Texteditor leer, `reading 'map'`).
   Ablauf in `docs/installation.md`, Abschnitt 5.
-- Das Altcha-Bundle ist über `https://github.com/csaeum/wsc_sulubundle_altcha-captcha.git`
-  (GitHub-Spiegel) eingebunden. Die anderen WSC-Bundles hängen noch an Forgejo,
-  sie ziehen nach dem Umzug auf den GitHub-Spiegel um.
+- Alle WSC-Bundles hängen als `"type": "git"` an `https://github.com/csaeum/…`,
+  nicht mehr an Forgejo. Vier davon stehen auf `dev-main` (walkeros, orestbida,
+  extrablocks, matomo), nur die `composer.lock` hält den Commit fest. In Projekten
+  deshalb nie blind `composer update` für `wsc/*` ausführen. Die Tags auf GitHub
+  fehlen teils (matomo hat keinen, extrablocks hat `v2026-12-1` und `v2026-11-1`).
+- Das Matomo-Bundle ist inaktiv (`WSC_MATOMO_AI_ENABLED=0`, `tracking_url: null`
+  in `config/packages/wsc_sulu_matomo.yaml`). Pro Projekt `tracking_url`, Site-ID
+  je Webspace und `WSC_MATOMO_AI_ENABLED=1` in `.env.local` setzen. Der
+  `AiBotCacheSubscriber` hängt in `src/Kernel.php` (`getHttpCache()`).
+- Bei `composer update` räumt Flex auch jetzt `assets/controllers.json` auf (am
+  2026-12-16 wieder passiert). Nach jedem Update `git status` prüfen und die Datei
+  per `git checkout assets/controllers.json` zurücksetzen.
 - `ALTCHA_HMAC_KEY` ist in `.env` leer, `.env.dev` hat einen Dev-Platzhalter.
   Im Docker-Betrieb ist er Pflicht (`docker-compose.yml`), bestehende Projekte
   müssen ihn nach dem Merge in `.env.docker` eintragen.

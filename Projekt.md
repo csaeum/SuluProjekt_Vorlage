@@ -41,11 +41,11 @@ stammt aus dem Sulu-Skeleton und behält dessen `MIT`.
 Ein einziger Webspace, `config/webspaces/website.xml`, mit den Umgebungen
 `dev`/`test`/`stage`/`prod`.
 
-## Stack (Stand Paketprüfung 2026-11-30)
+## Stack (Stand Paketprüfung 2026-12-16)
 
 | Paket | Version | Zweck |
 |---|---|---|
-| `sulu/sulu` (Basis: `sulu/skeleton` 3.0.10) | `~3.0.11` | CMS-Kern (Page, Article, Snippet, Route, Search/SEAL) |
+| `sulu/sulu` (Basis: `sulu/skeleton` 3.0.10) | `~3.0.11` (installiert 3.0.12) | CMS-Kern (Page, Article, Snippet, Route, Search/SEAL) |
 | Symfony | `7.4.*` | Framework. Symfony 8 ist **nicht** möglich, weil das Tailwind-Bundle `symfony/framework-bundle ^7.0` verlangt. |
 | `itech-world/sulu-tailwind-theme-bundle` ([steeven-th/SuluTailwindThemeBundle](https://github.com/steeven-th/SuluTailwindThemeBundle)) | `dev-feat/3.0.0` | Theme-Engine, Tailwind 4, Basis-Templates/Blöcke, SEO/JSON-LD. Entwicklungs-Branch von 3.0, wird hier bewusst getestet. |
 | `sulu/form-bundle` | `^3.0.1` | Kontakt- und Newsletter-Formulare |
@@ -53,9 +53,9 @@ Ein einziger Webspace, `config/webspaces/website.xml`, mit den Umgebungen
 | `sulu/theme-bundle` | `^3.2.1` | Theme pro Webspace (`themes/wsc-website`) |
 | `sulu/redirect-bundle` | `^3.0.1` | 301-Weiterleitungen (alte URLs → neue Struktur) |
 | `sulu/mcp-bundle` | `^1.0.1` | MCP-Server (Inhalte per KI-Assistent pflegen, OAuth2) |
-| `wsc/sulu-orestbida-cookie-consent-bundle` | `^2026.11` | Cookie-Banner und Consent-Verwaltung pro Webspace (Orestbida), Repo `Sulu-Bundles/wsc_sulubundle_orestbidacookieconsent` |
-| `wsc/sulu-walkeros-bundle` | `^2026.11` | walkerOS-Tagging (`data-elb`-Attribute, Loader für `walker.js` nach Einwilligung), Repo `Sulu-Bundles/wsc_sulubundle_walkeros` |
-| `wsc/sulubundle-tailwindthemeextrablocks` | `^2026.11` | Zusatzblöcke fürs Theme: `columns` (2 bis 4 Spalten) und `locations` (Karte mit mehreren Pins), Repo `Sulu-Bundles/wsc_sulubundle_tailwindthemeextrablocks` |
+| `wsc/sulu-orestbida-cookie-consent-bundle` | `dev-main` | Cookie-Banner und Consent-Verwaltung pro Webspace (Orestbida), Repo `csaeum/wsc_sulubundle_orestbidacookieconsent` (GitHub) |
+| `wsc/sulu-walkeros-bundle` | `dev-main` | walkerOS-Tagging (`data-elb`-Attribute, Loader für `walker.js` nach Einwilligung), Repo `csaeum/wsc_sulubundle_walkeros` (GitHub) |
+| `wsc/sulubundle-tailwindthemeextrablocks` | `dev-main` | Zusatzblöcke fürs Theme: `columns` (2 bis 4 Spalten) und `locations` (Karte mit mehreren Pins), Repo `csaeum/wsc_sulubundle_tailwindthemeextrablocks` (GitHub) |
 | `wsc/sulu-form-altcha-bundle` | `^2026.12` | Captcha-Feldtyp „Altcha“ fürs Form-Bundle (selbst gehostet, ohne Cookies und Drittanfragen). Das Repo `csaeum/wsc_sulubundle_altcha-captcha` ist über den GitHub-Spiegel eingebunden, nicht über Forgejo. |
 | `wsc/sulu-matomo-bundle` | `dev-main` | Erfasst Besuche von KI-Chatbots serverseitig in Matomo (HTTP Tracking API, ab Matomo 5.8), auch Treffer im Sulu-HTTP-Cache. Inaktiv, bis `WSC_MATOMO_AI_ENABLED=1` und `tracking_url` in `config/packages/wsc_sulu_matomo.yaml` gesetzt sind. Repo `csaeum/wsc_sulubundle_matomo` (GitHub), noch ohne Tag, auf einen Tag umstellen, sobald einer existiert. |
 | PHP | `8.4` | lokal und auf All-Inkl gleich halten |
@@ -64,11 +64,12 @@ Ein einziger Webspace, `config/webspaces/website.xml`, mit den Umgebungen
 
 ### Hinweise zu den WSC-Bundles
 
-- Alle drei liegen als Git-Repositories (`"type": "git"`) auf GitHub in der
+- Alle fünf liegen als Git-Repositories (`"type": "git"`) auf GitHub in der
   `composer.json`, nie auf dem internen Forgejo. Tags folgen dem Schema
   `vJJJJ-MM-X`. Solange die Bundles keine Tags haben, steht der Constraint auf
   `dev-main` (Branch `main`); mit Tags wieder auf eine feste Version stellen
-  (z. B. `^2026.12`).
+  (z. B. `^2026.12`). Mit `dev-main` hält nur die `composer.lock` den Stand:
+  in Projekten `wsc/*` nie blind aktualisieren.
 - **Consent:** `{{ wsc_cookie_consent() }}` steht in `templates/base.html.twig`.
   Das Theme steht im Modus `delegated` (`itech_world_sulu_tailwind_theme.yaml`),
   das Consent-Bundle gibt die Platzhalter über seinen Adapter frei
