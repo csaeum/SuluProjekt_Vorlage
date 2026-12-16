@@ -224,15 +224,20 @@ Webspace 404. Mit `sulu:build` ist das nicht nötig.
 **Bei jedem weiteren Deployment** (nach Build und Übertragung):
 
 ```bash
-php84 bin/adminconsole doctrine:migrations:migrate --no-interaction
-php84 bin/adminconsole assets:install public
 php84 bin/adminconsole cache:clear
 php84 bin/websiteconsole cache:clear
+php84 bin/adminconsole doctrine:migrations:migrate --no-interaction
+php84 bin/adminconsole assets:install public
 php84 bin/adminconsole iw-sulu:theme:fonts-download
 php84 bin/adminconsole iw-sulu:theme:compile
 php84 bin/websiteconsole fos:httpcache:clear
 ```
 
+- **`cache:clear` vor `migrate`:** `var/` wird nicht übertragen. Der alte
+  Container-Cache kennt die Migrationspfade neuer Bundles nicht, `migrate`
+  führt sonst nur einen Teil der Migrationen aus (Erfahrung 2026-12-16: nur die
+  Projekt-Migration, die Bundle-Migrationen fehlten). Danach
+  `doctrine:migrations:status` prüfen: `New` muss 0 sein.
 - `iw-sulu:theme:fonts-download` meldet, wenn der Server Google nicht erreicht.
   Dann lädt das Theme die Schriften weiter von `fonts.googleapis.com`.
 - `iw-sulu:theme:compile` baut das Theme-CSS mit dem aktuellen Stand des Bundles
