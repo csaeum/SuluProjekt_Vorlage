@@ -57,7 +57,7 @@ Ein einziger Webspace, `config/webspaces/website.xml`, mit den Umgebungen
 | `wsc/sulu-walkeros-bundle` | `dev-main` | walkerOS-Tagging (`data-elb`-Attribute, Loader für `walker.js` nach Einwilligung), Repo `csaeum/wsc_sulubundle_walkeros` (GitHub) |
 | `wsc/sulubundle-tailwindthemeextrablocks` | `dev-main` | Zusatzblöcke fürs Theme: `columns` (2 bis 4 Spalten) und `locations` (Karte mit mehreren Pins), Repo `csaeum/wsc_sulubundle_tailwindthemeextrablocks` (GitHub) |
 | `wsc/sulu-form-altcha-bundle` | `^2026.12` | Captcha-Feldtyp „Altcha“ fürs Form-Bundle (selbst gehostet, ohne Cookies und Drittanfragen). Das Repo `csaeum/wsc_sulubundle_altcha-captcha` ist über den GitHub-Spiegel eingebunden, nicht über Forgejo. |
-| `wsc/sulu-matomo-bundle` | `dev-main` | Erfasst Besuche von KI-Chatbots serverseitig in Matomo (HTTP Tracking API, ab Matomo 5.8), auch Treffer im Sulu-HTTP-Cache. Inaktiv, bis `WSC_MATOMO_AI_ENABLED=1` und `tracking_url` in `config/packages/wsc_sulu_matomo.yaml` gesetzt sind. Repo `csaeum/wsc_sulubundle_matomo` (GitHub), noch ohne Tag, auf einen Tag umstellen, sobald einer existiert. |
+| `wsc/sulu-matomo-bundle` | `^2026.12` (Tag `v2026-12-2`) | Erfasst Besuche von KI-Chatbots serverseitig in Matomo (HTTP Tracking API, ab Matomo 5.8), auch Treffer im Sulu-HTTP-Cache. Inaktiv, bis `WSC_MATOMO_AI_ENABLED=1` und `tracking_url` in `config/packages/wsc_sulu_matomo.yaml` gesetzt sind. Repo `csaeum/wsc_sulubundle_matomo` (GitHub). Der Tag `v2026-12-2` enthält den Fix für Webspace-Keys mit Bindestrich (Issue #11), `webspaces` und `hosts` funktionieren damit. |
 | PHP | `8.4` | lokal und auf All-Inkl gleich halten |
 | MariaDB | `10.6` / `11.8` | All-Inkl läuft auf 10.6.23, DDEV nutzt dieselbe Hauptversion. Docker-Stacks laufen immer auf 11.8 (`docs/docker.md`). |
 | Node | `24` | nur lokal/CI für den Asset-Build, **nicht** auf dem Server |
@@ -66,8 +66,8 @@ Ein einziger Webspace, `config/webspaces/website.xml`, mit den Umgebungen
 
 - Alle fünf liegen als Git-Repositories (`"type": "git"`) auf GitHub in der
   `composer.json`, nie auf dem internen Forgejo. Tags folgen dem Schema
-  `vJJJJ-MM-X`. Solange die Bundles keine Tags haben, steht der Constraint auf
-  `dev-main` (Branch `main`); mit Tags wieder auf eine feste Version stellen
+  `vJJJJ-MM-X`. Solange ein Bundle keinen Tag hat, steht der Constraint auf
+  `dev-main` (Branch `main`; aktuell walkeros, orestbida, extrablocks); mit Tags wieder auf eine feste Version stellen
   (z. B. `^2026.12`). Mit `dev-main` hält nur die `composer.lock` den Stand:
   in Projekten `wsc/*` nie blind aktualisieren.
 - **Consent:** `{{ wsc_cookie_consent() }}` steht in `templates/base.html.twig`.

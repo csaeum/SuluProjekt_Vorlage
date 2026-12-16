@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "10aeec2f3f0d9a647e8b42c8afee69f4",
+    "content-hash": "15beef9d367fa8f536103ef10d917426",
     "packages": [
         {
             "name": "altcha-org/altcha",
@@ -14297,11 +14297,11 @@
         },
         {
             "name": "wsc/sulu-matomo-bundle",
-            "version": "dev-main",
+            "version": "v2026-12-2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/csaeum/wsc_sulubundle_matomo.git",
-                "reference": "a717fd657d73ddaaf2e491f3389064a44283d2de"
+                "reference": "94472739134286c05e8e6e0cf6e7e58f46141e75"
             },
             "require": {
                 "friendsofsymfony/http-cache": "^3.0",
@@ -14316,7 +14316,6 @@
                 "phpstan/phpstan-phpunit": "^2.0",
                 "phpunit/phpunit": "^12.0"
             },
-            "default-branch": true,
             "type": "symfony-bundle",
             "autoload": {
                 "psr-4": {
@@ -14361,7 +14360,7 @@
                 "sulu-bundle",
                 "tracking"
             ],
-            "time": "2026-12-09T21:03:11+00:00"
+            "time": "2026-12-16T21:49:57+00:00"
         },
         {
             "name": "wsc/sulu-orestbida-cookie-consent-bundle",
@@ -17538,7 +17537,6 @@
     "minimum-stability": "stable",
     "stability-flags": {
         "itech-world/sulu-tailwind-theme-bundle": 20,
-        "wsc/sulu-matomo-bundle": 20,
         "wsc/sulu-orestbida-cookie-consent-bundle": 20,
         "wsc/sulu-walkeros-bundle": 20,
         "wsc/sulubundle-tailwindthemeextrablocks": 20
