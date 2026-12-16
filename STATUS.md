@@ -20,14 +20,15 @@ akzeptieren“/„Alle ablehnen“, Footer-Link, Erstbesuch mit walkerOS. Nicht
 geprüft: Altcha Replay-Schutz, Rate-Limit, Docker-Build, Kartendienste
 (OSM/Carto), Footer „Columns“ mit Kontaktspalte.
 **Bundles:** Alle WSC-Bundles kommen von GitHub (`github.com/csaeum`). walkeros,
-orestbida, extrablocks und matomo stehen auf `dev-main`, altcha auf `^2026.12`.
+orestbida und extrablocks stehen auf `dev-main`, altcha und matomo auf `^2026.12`
+(matomo seit Tag `v2026-12-2`, enthält den Fix für Webspace-Keys mit Bindestrich).
 Das Tailwind-Theme bleibt auf `dev-feat/3.0.0` bei `6b4078d`. Neuere Commits
 (zuletzt `c01c5e6`) sind bewusst nicht eingespielt, erst getrennt testen.
-**Nächster Schritt:** Vorlage (Tag `v2026-12-5`) ins Projekt
-`SuluProjekt-DeinEnergiekonzept` mergen und dort live testen (Ablauf unten und
-`docs/vorlage-updates.md`). Vorher auf GitHub Tags für walkeros, orestbida,
-extrablocks und matomo setzen und die Constraints umstellen, sonst hält nur die
-`composer.lock` den Stand.
+**Nächster Schritt:** Das Projekt `SuluProjekt-DeinEnergiekonzept` ist live mit Vorlage
+`v2026-12-6` (Projekt-Tag `v2026-12-2`). Für die Vorlage: Tags auf GitHub für walkeros,
+orestbida und extrablocks setzen und die Constraints von `dev-main` umstellen, sonst
+hält nur die `composer.lock` den Stand. Danach das Projekt per `git merge vorlage/main`
+nachziehen (`docs/vorlage-updates.md`).
 **Blocker / Offene Fragen:** Die Rechte für die Webspace-Tabs „Cookie Consent“
 und „WalkerOS“ prüft Christian in der lokalen Rolle selbst.
 Offen: Video-Events von `walkeros-video.js` (Abspielen im YouTube-Frame), das
@@ -59,13 +60,14 @@ Admin und Website prüfen (Blockkarten, Artikel-Köpfe, Bilder mit Credits).
   alten Kopien (am 2026-12-02: Seiten mit Texteditor leer, `reading 'map'`).
   Ablauf in `docs/installation.md`, Abschnitt 5.
 - Alle WSC-Bundles hängen als `"type": "git"` an `https://github.com/csaeum/…`,
-  nicht mehr an Forgejo. Vier davon stehen auf `dev-main` (walkeros, orestbida,
-  extrablocks, matomo), nur die `composer.lock` hält den Commit fest. In Projekten
+  nicht mehr an Forgejo. Drei davon stehen auf `dev-main` (walkeros, orestbida,
+  extrablocks), nur die `composer.lock` hält den Commit fest. In Projekten
   deshalb nie blind `composer update` für `wsc/*` ausführen. Die Tags auf GitHub
-  fehlen teils (matomo hat keinen, extrablocks hat `v2026-12-1` und `v2026-11-1`).
+  fehlen teils (extrablocks hat `v2026-12-1` und `v2026-11-1`). Matomo hat `v2026-12-2`
+  und steht auf `^2026.12`.
 - Das Matomo-Bundle ist inaktiv (`WSC_MATOMO_AI_ENABLED=0`, `tracking_url: null`
   in `config/packages/wsc_sulu_matomo.yaml`). Pro Projekt `tracking_url`, Site-ID
-  je Webspace und `WSC_MATOMO_AI_ENABLED=1` in `.env.local` setzen. Der
+  je Webspace (`webspaces`, ab Tag `v2026-12-2` auch mit Bindestrich im Key) und `WSC_MATOMO_AI_ENABLED=1` in `.env.local` setzen. Der
   `AiBotCacheSubscriber` hängt in `src/Kernel.php` (`getHttpCache()`).
 - Bei `composer update` räumt Flex auch jetzt `assets/controllers.json` auf (am
   2026-12-16 wieder passiert). Nach jedem Update `git status` prüfen und die Datei
