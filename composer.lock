@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "15beef9d367fa8f536103ef10d917426",
+    "content-hash": "deef0d10018dcd886ff910ab0a430189",
     "packages": [
         {
             "name": "altcha-org/altcha",
@@ -14364,11 +14364,11 @@
         },
         {
             "name": "wsc/sulu-orestbida-cookie-consent-bundle",
-            "version": "dev-main",
+            "version": "v2026-12-1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/csaeum/wsc_sulubundle_orestbidacookieconsent.git",
-                "reference": "02dba8c09ffb4a86cff4291673bf1abd89eda695"
+                "reference": "b739e60857310d3208c2e19ea2bce078574d930a"
             },
             "require": {
                 "php": ">=8.4",
@@ -14380,7 +14380,6 @@
                 "phpstan/phpstan-phpunit": "^2.0",
                 "phpunit/phpunit": "^12.0"
             },
-            "default-branch": true,
             "type": "symfony-bundle",
             "autoload": {
                 "psr-4": {
@@ -14424,15 +14423,15 @@
                 "sulu",
                 "sulu-bundle"
             ],
-            "time": "2026-12-14T15:02:39+00:00"
+            "time": "2026-12-15T16:51:02+00:00"
         },
         {
             "name": "wsc/sulu-walkeros-bundle",
-            "version": "dev-main",
+            "version": "v2026-12-1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/csaeum/wsc_sulubundle_walkeros.git",
-                "reference": "1758a1f2e242355f74498a42191f3f84bd98ccfc"
+                "reference": "fc52e0f4c53e0cc023e6e03dde509f98850a75fb"
             },
             "require": {
                 "ext-dom": "*",
@@ -14445,7 +14444,6 @@
                 "phpstan/phpstan-phpunit": "^2.0",
                 "phpunit/phpunit": "^12.0"
             },
-            "default-branch": true,
             "type": "symfony-bundle",
             "autoload": {
                 "psr-4": {
@@ -14489,15 +14487,15 @@
                 "tracking",
                 "walkeros"
             ],
-            "time": "2026-12-14T14:54:51+00:00"
+            "time": "2026-12-15T16:51:02+00:00"
         },
         {
             "name": "wsc/sulubundle-tailwindthemeextrablocks",
-            "version": "dev-main",
+            "version": "v2026-12-1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/csaeum/wsc_sulubundle_tailwindthemeextrablocks.git",
-                "reference": "998dd4394baef015b992945be5889d87125ed693"
+                "reference": "16cf9855b45b2406faee9723506cfb03e381d4f6"
             },
             "require": {
                 "itech-world/sulu-tailwind-theme-bundle": "dev-feat/3.0.0",
@@ -14511,7 +14509,6 @@
                 "phpstan/phpstan": "^2.0",
                 "phpunit/phpunit": "^11.0 || ^12.0"
             },
-            "default-branch": true,
             "type": "sulu-bundle",
             "autoload": {
                 "psr-4": {
@@ -14552,7 +14549,7 @@
                 "symfony",
                 "tailwind"
             ],
-            "time": "2026-12-14T15:09:49+00:00"
+            "time": "2026-12-15T16:51:03+00:00"
         }
     ],
     "packages-dev": [
@@ -17536,10 +17533,7 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
-        "itech-world/sulu-tailwind-theme-bundle": 20,
-        "wsc/sulu-orestbida-cookie-consent-bundle": 20,
-        "wsc/sulu-walkeros-bundle": 20,
-        "wsc/sulubundle-tailwindthemeextrablocks": 20
+        "itech-world/sulu-tailwind-theme-bundle": 20
     },
     "prefer-stable": false,
     "prefer-lowest": false,

@@ -53,9 +53,9 @@ Ein einziger Webspace, `config/webspaces/website.xml`, mit den Umgebungen
 | `sulu/theme-bundle` | `^3.2.1` | Theme pro Webspace (`themes/wsc-website`) |
 | `sulu/redirect-bundle` | `^3.0.1` | 301-Weiterleitungen (alte URLs → neue Struktur) |
 | `sulu/mcp-bundle` | `^1.0.1` | MCP-Server (Inhalte per KI-Assistent pflegen, OAuth2) |
-| `wsc/sulu-orestbida-cookie-consent-bundle` | `dev-main` | Cookie-Banner und Consent-Verwaltung pro Webspace (Orestbida), Repo `csaeum/wsc_sulubundle_orestbidacookieconsent` (GitHub) |
-| `wsc/sulu-walkeros-bundle` | `dev-main` | walkerOS-Tagging (`data-elb`-Attribute, Loader für `walker.js` nach Einwilligung), Repo `csaeum/wsc_sulubundle_walkeros` (GitHub) |
-| `wsc/sulubundle-tailwindthemeextrablocks` | `dev-main` | Zusatzblöcke fürs Theme: `columns` (2 bis 4 Spalten) und `locations` (Karte mit mehreren Pins), Repo `csaeum/wsc_sulubundle_tailwindthemeextrablocks` (GitHub) |
+| `wsc/sulu-orestbida-cookie-consent-bundle` | `^2026.12` (Tag `v2026-12-1`) | Cookie-Banner und Consent-Verwaltung pro Webspace (Orestbida), Repo `csaeum/wsc_sulubundle_orestbidacookieconsent` (GitHub) |
+| `wsc/sulu-walkeros-bundle` | `^2026.12` (Tag `v2026-12-1`) | walkerOS-Tagging (`data-elb`-Attribute, Loader für `walker.js` nach Einwilligung), Repo `csaeum/wsc_sulubundle_walkeros` (GitHub) |
+| `wsc/sulubundle-tailwindthemeextrablocks` | `^2026.12` (Tag `v2026-12-1`) | Zusatzblöcke fürs Theme: `columns` (2 bis 4 Spalten) und `locations` (Karte mit mehreren Pins), Repo `csaeum/wsc_sulubundle_tailwindthemeextrablocks` (GitHub) |
 | `wsc/sulu-form-altcha-bundle` | `^2026.12` | Captcha-Feldtyp „Altcha“ fürs Form-Bundle (selbst gehostet, ohne Cookies und Drittanfragen). Das Repo `csaeum/wsc_sulubundle_altcha-captcha` ist über den GitHub-Spiegel eingebunden, nicht über Forgejo. |
 | `wsc/sulu-matomo-bundle` | `^2026.12` (Tag `v2026-12-2`) | Erfasst Besuche von KI-Chatbots serverseitig in Matomo (HTTP Tracking API, ab Matomo 5.8), auch Treffer im Sulu-HTTP-Cache. Inaktiv, bis `WSC_MATOMO_AI_ENABLED=1` und `tracking_url` in `config/packages/wsc_sulu_matomo.yaml` gesetzt sind. Repo `csaeum/wsc_sulubundle_matomo` (GitHub). Der Tag `v2026-12-2` enthält den Fix für Webspace-Keys mit Bindestrich (Issue #11), `webspaces` und `hosts` funktionieren damit. |
 | PHP | `8.4` | lokal und auf All-Inkl gleich halten |
@@ -66,10 +66,10 @@ Ein einziger Webspace, `config/webspaces/website.xml`, mit den Umgebungen
 
 - Alle fünf liegen als Git-Repositories (`"type": "git"`) auf GitHub in der
   `composer.json`, nie auf dem internen Forgejo. Tags folgen dem Schema
-  `vJJJJ-MM-X`. Solange ein Bundle keinen Tag hat, steht der Constraint auf
-  `dev-main` (Branch `main`; aktuell walkeros, orestbida, extrablocks); mit Tags wieder auf eine feste Version stellen
-  (z. B. `^2026.12`). Mit `dev-main` hält nur die `composer.lock` den Stand:
-  in Projekten `wsc/*` nie blind aktualisieren.
+  `vJJJJ-MM-X` und werden über `^JJJJ.MM` aufgelöst (`v2026-12-1` passt auf
+  `^2026.12`). Neue Bundles ohne Tag stehen vorübergehend auf `dev-main`. Mit
+  `dev-main` hält nur die `composer.lock` den Stand, dann in Projekten `wsc/*`
+  nie blind aktualisieren.
 - **Consent:** `{{ wsc_cookie_consent() }}` steht in `templates/base.html.twig`.
   Das Theme steht im Modus `delegated` (`itech_world_sulu_tailwind_theme.yaml`),
   das Consent-Bundle gibt die Platzhalter über seinen Adapter frei
