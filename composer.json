@@ -58,9 +58,9 @@
         "symfony/twig-bundle": "^7.4",
         "wsc/sulu-form-altcha-bundle": "^2026.12",
         "wsc/sulu-matomo-bundle": "^2026.12",
-        "wsc/sulu-orestbida-cookie-consent-bundle": "dev-main",
-        "wsc/sulu-walkeros-bundle": "dev-main",
-        "wsc/sulubundle-tailwindthemeextrablocks": "dev-main"
+        "wsc/sulu-orestbida-cookie-consent-bundle": "^2026.12",
+        "wsc/sulu-walkeros-bundle": "^2026.12",
+        "wsc/sulubundle-tailwindthemeextrablocks": "^2026.12"
     },
     "require-dev": {
         "cmsig/seal-memory-adapter": "^0.12.2",
