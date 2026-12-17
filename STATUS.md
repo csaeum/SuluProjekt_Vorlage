@@ -1,13 +1,16 @@
 ---
 name: sulu-vorlage-status
-description: "Vorlage auf Sulu 3.0.12 und Symfony 7.4.27 mit Altcha, Matomo, Consent-Adapter und Extrablocks, Tag v2026-12-5, als Nächstes ins Projekt DeinEnergiekonzept mergen"
+description: "Vorlage auf Sulu 3.0.13 und Symfony 7.4.27, alle WSC-Bundles auf ^2026.12, Tag v2026-12-9, als Nächstes ins Projekt DeinEnergiekonzept mergen"
 updated: 2026-12-16
 ---
 
 ## Aktueller Stand — 2026-12-16
 
 **Aktives Issue:** keins.
-**Zuletzt (2026-12-16):** Sicherheits-Update (PR #7: Symfony 7.4.27, Sulu 3.0.12,
+**Zuletzt (2026-12-17):** Sulu 3.0.13 (Sicherheits-Update): drei neue Advisories für
+`sulu/sulu` ≤ 3.0.12 (High: Passwort-Reset-Link folgt dem Host-Header; Low: Live-Preview-
+Session fremder Benutzer, `privateKey` in der Users-API). Projekte müssen nachziehen.
+**Davor (2026-12-16):** Sicherheits-Update (PR #7: Symfony 7.4.27, Sulu 3.0.12,
 Automation-Bundle 3.0.2, scheb 8.9.1) wegen neuer Advisories für
 `symfony/serializer` und `symfony/validator`, die die CI-Jobs `php` und
 `sicherheit` rot gemacht hatten. Matomo-Bundle `wsc/sulu-matomo-bundle` neu (PR #8,

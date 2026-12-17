@@ -2146,16 +2146,16 @@
         },
         {
             "name": "friendsofsymfony/jsrouting-bundle",
-            "version": "3.6.1",
+            "version": "3.6.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/FriendsOfSymfony/FOSJsRoutingBundle.git",
-                "reference": "c8af953b1a305e9d8d201f489023dc4ba6be053d"
+                "reference": "b40eb0c74bb5806f13237d1221911be89c779b9b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/FriendsOfSymfony/FOSJsRoutingBundle/zipball/c8af953b1a305e9d8d201f489023dc4ba6be053d",
-                "reference": "c8af953b1a305e9d8d201f489023dc4ba6be053d",
+                "url": "https://api.github.com/repos/FriendsOfSymfony/FOSJsRoutingBundle/zipball/b40eb0c74bb5806f13237d1221911be89c779b9b",
+                "reference": "b40eb0c74bb5806f13237d1221911be89c779b9b",
                 "shasum": ""
             },
             "require": {
@@ -2220,10 +2220,10 @@
             ],
             "support": {
                 "issues": "https://github.com/FriendsOfSymfony/FOSJsRoutingBundle/issues",
-                "source": "https://github.com/FriendsOfSymfony/FOSJsRoutingBundle/tree/3.6.1"
+                "source": "https://github.com/FriendsOfSymfony/FOSJsRoutingBundle/tree/3.6.2"
             },
-            "time": "2025-11-04T21:03:25+00:00",
-            "published-time": "2025-11-04T21:03:57+00:00"
+            "time": "2026-12-17T10:06:55+00:00",
+            "published-time": "2026-12-17T10:08:27+00:00"
         },
         {
             "name": "friendsofsymfony/rest-bundle",
@@ -6876,21 +6876,21 @@
         },
         {
             "name": "sulu/sulu",
-            "version": "3.0.12",
+            "version": "3.0.13",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sulu/sulu.git",
-                "reference": "4d450588d7f34d10853811e60a3745d173afdd74"
+                "reference": "3b9ae2cdae5cfea8d2f0b6425555dc060b98e2bd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sulu/sulu/zipball/4d450588d7f34d10853811e60a3745d173afdd74",
-                "reference": "4d450588d7f34d10853811e60a3745d173afdd74",
+                "url": "https://api.github.com/repos/sulu/sulu/zipball/3b9ae2cdae5cfea8d2f0b6425555dc060b98e2bd",
+                "reference": "3b9ae2cdae5cfea8d2f0b6425555dc060b98e2bd",
                 "shasum": ""
             },
             "require": {
-                "cmsig/seal": "^0.12.16",
-                "cmsig/seal-symfony-bundle": "^0.12",
+                "cmsig/seal": "^0.12.20",
+                "cmsig/seal-symfony-bundle": "^0.12.20",
                 "composer-runtime-api": "^2.0",
                 "contao/imagine-svg": "^1.0",
                 "doctrine/collections": "^1.6 || ^2.0 || ^3.0",
@@ -7113,8 +7113,8 @@
                 "issues": "https://github.com/sulu/skeleton/issues",
                 "source": "https://github.com/sulu/skeleton"
             },
-            "time": "2026-12-10T15:32:55+00:00",
-            "published-time": "2026-12-10T16:12:17+00:00"
+            "time": "2026-12-17T11:56:10+00:00",
+            "published-time": "2026-12-17T12:30:34+00:00"
         },
         {
             "name": "sulu/theme-bundle",
